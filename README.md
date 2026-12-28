@@ -2,9 +2,9 @@
 
 ![Màn hình đăng nhập và chọn dữ liệu kế toán của VAB](docs/images/01-dang-nhap.jpg)
 
-<video src="docs/videos/02-gioi-thieu.mp4" poster="docs/images/02-gioi-thieu-poster.jpg" controls playsinline width="100%">
-  Video giới thiệu VAB. Xem tại <a href="docs/videos/02-gioi-thieu.mp4">docs/videos/02-gioi-thieu.mp4</a>.
-</video>
+[![Video giới thiệu VAB — tra cứu hóa đơn trên Cổng thuế ngay trong VAB](docs/images/02-gioi-thieu-poster.jpg)](docs/videos/02-gioi-thieu.mp4)
+
+▶ Bấm vào ảnh trên để xem [video giới thiệu](docs/videos/02-gioi-thieu.mp4).
 
 VAB là phần mềm kế toán mã nguồn mở cho doanh nghiệp Việt Nam, theo Thông tư 99/2025/TT-BTC. VAB giúp kế toán lập chứng từ, ghi sổ, lập báo cáo tài chính và báo cáo quản trị ngay trên máy của doanh nghiệp.
 
