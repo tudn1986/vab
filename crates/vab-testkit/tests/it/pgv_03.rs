@@ -610,7 +610,13 @@ async fn sec_001_unfinished_uploads_are_limited_and_expire() {
     let tmp = root.join("tmp-restore");
     let old = SystemTime::now() - Duration::from_secs(2 * 3600);
     for n in names(&tmp) {
-        std::fs::File::open(tmp.join(n))
+        let mut options = std::fs::File::options();
+        #[cfg(windows)]
+        std::os::windows::fs::OpenOptionsExt::custom_flags(options.write(true), 0x0200_0000);
+        #[cfg(not(windows))]
+        options.read(true);
+        options
+            .open(tmp.join(n))
             .unwrap()
             .set_modified(old)
             .unwrap();
