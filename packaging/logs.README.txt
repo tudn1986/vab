@@ -1,0 +1,1 @@
+Nhật ký vận hành vab-YYYYMMDD.log, giữ 14 ngày. Không ghi mật khẩu, token hay thân yêu cầu.

@@ -1,0 +1,28 @@
+voucher_no,date,kind,description,account,party,debit,credit
+PN-0001,2026-01-05,purchase,Mua hàng của NCC-001 giá chưa thuế 100tr thuế 10%,156,,100000000,0
+PN-0001,2026-01-05,purchase,Mua hàng của NCC-001 giá chưa thuế 100tr thuế 10%,133,,10000000,0
+PN-0001,2026-01-05,purchase,Mua hàng của NCC-001 giá chưa thuế 100tr thuế 10%,331,NCC-001,0,110000000
+PC-0001,2026-01-08,bank_payment,Trả NCC-001 qua ngân hàng 80tr,331,NCC-001,80000000,0
+PC-0001,2026-01-08,bank_payment,Trả NCC-001 qua ngân hàng 80tr,112,,0,80000000
+HD-0001,2026-01-10,sale,Bán hàng cho KH-001 giá chưa thuế 150tr thuế 10%,131,KH-001,165000000,0
+HD-0001,2026-01-10,sale,Bán hàng cho KH-001 giá chưa thuế 150tr thuế 10%,511,,0,150000000
+HD-0001,2026-01-10,sale,Bán hàng cho KH-001 giá chưa thuế 150tr thuế 10%,3331,,0,15000000
+GV-0001,2026-01-10,cogs,Giá vốn lô hàng bán HD-0001 theo giá nhập xác định,632,,90000000,0
+GV-0001,2026-01-10,cogs,Giá vốn lô hàng bán HD-0001 theo giá nhập xác định,156,,0,90000000
+PT-0001,2026-01-15,bank_receipt,Thu của KH-001 qua ngân hàng 100tr,112,,100000000,0
+PT-0001,2026-01-15,bank_receipt,Thu của KH-001 qua ngân hàng 100tr,131,KH-001,0,100000000
+CP-0001,2026-01-20,bank_payment,Chi phí quản lý 20tr thuế 10% trả qua ngân hàng,642,,20000000,0
+CP-0001,2026-01-20,bank_payment,Chi phí quản lý 20tr thuế 10% trả qua ngân hàng,133,,2000000,0
+CP-0001,2026-01-20,bank_payment,Chi phí quản lý 20tr thuế 10% trả qua ngân hàng,112,,0,22000000
+PC-0002,2026-01-25,cash_payment,Chi phí bán hàng 5tr bằng tiền mặt (không thuế),641,,5000000,0
+PC-0002,2026-01-25,cash_payment,Chi phí bán hàng 5tr bằng tiền mặt (không thuế),111,,0,5000000
+KT-0001,2026-01-31,vat_offset,Khấu trừ thuế GTGT tháng 01/2026,3331,,12000000,0
+KT-0001,2026-01-31,vat_offset,Khấu trừ thuế GTGT tháng 01/2026,133,,0,12000000
+KC-0001,2026-01-31,closing,Kết chuyển doanh thu sang 911,511,,150000000,0
+KC-0001,2026-01-31,closing,Kết chuyển doanh thu sang 911,911,,0,150000000
+KC-0002,2026-01-31,closing,Kết chuyển chi phí sang 911,911,,115000000,0
+KC-0002,2026-01-31,closing,Kết chuyển chi phí sang 911,632,,0,90000000
+KC-0002,2026-01-31,closing,Kết chuyển chi phí sang 911,641,,0,5000000
+KC-0002,2026-01-31,closing,Kết chuyển chi phí sang 911,642,,0,20000000
+KC-0003,2026-01-31,closing,Kết chuyển lãi sang 421,911,,35000000,0
+KC-0003,2026-01-31,closing,Kết chuyển lãi sang 421,421,,0,35000000

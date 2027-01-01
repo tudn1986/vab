@@ -1,0 +1,315 @@
+{
+ "code": "VN-TT58-2026",
+ "version": "2026.12-r2",
+ "name": "Chế độ kế toán doanh nghiệp siêu nhỏ (Thông tư 58/2026/TT-BTC)",
+ "regime": "TT58",
+ "review_status": "Sổ dùng hệ thống tài khoản của Thông tư 133. B01 trình bày số dư theo bản chất, không bù trừ giữa các đối tượng.",
+ "special_accounts": {
+  "result": "911",
+  "retained_profit": "4212",
+  "fx_gain": "515",
+  "fx_loss": "6358",
+  "fx_revaluation": "413"
+ },
+ "voucher_types": [
+  {
+   "code": "PT",
+   "name": "Phiếu thu",
+   "function": "cash_receipt",
+   "debit_prefixes": [
+    "111"
+   ],
+   "credit_prefixes": [],
+   "number_rule": "PT"
+  },
+  {
+   "code": "PC",
+   "name": "Phiếu chi",
+   "function": "cash_payment",
+   "debit_prefixes": [],
+   "credit_prefixes": [
+    "111"
+   ],
+   "number_rule": "PC"
+  },
+  {
+   "code": "BC",
+   "name": "Giấy báo có",
+   "function": "bank_credit",
+   "debit_prefixes": [
+    "112"
+   ],
+   "credit_prefixes": [],
+   "number_rule": "BC"
+  },
+  {
+   "code": "BN",
+   "name": "Giấy báo nợ",
+   "function": "bank_debit",
+   "debit_prefixes": [],
+   "credit_prefixes": [
+    "112"
+   ],
+   "number_rule": "BN"
+  },
+  {
+   "code": "PKT",
+   "name": "Phiếu kế toán",
+   "function": "general_journal",
+   "debit_prefixes": [],
+   "credit_prefixes": [],
+   "number_rule": "PKT"
+  }
+ ],
+ "number_rules": [
+  {
+   "code": "PT",
+   "name": "Phiếu thu",
+   "pattern": "PT{yyyy}-{seq:5}",
+   "reset": "year"
+  },
+  {
+   "code": "PC",
+   "name": "Phiếu chi",
+   "pattern": "PC{yyyy}-{seq:5}",
+   "reset": "year"
+  },
+  {
+   "code": "BC",
+   "name": "Giấy báo có",
+   "pattern": "BC{yyyy}-{seq:5}",
+   "reset": "year"
+  },
+  {
+   "code": "BN",
+   "name": "Giấy báo nợ",
+   "pattern": "BN{yyyy}-{seq:5}",
+   "reset": "year"
+  },
+  {
+   "code": "PKT",
+   "name": "Phiếu kế toán",
+   "pattern": "PKT{yyyy}-{seq:5}",
+   "reset": "year"
+  }
+ ],
+ "currencies": [
+  {
+   "code": "VND",
+   "name": "Đồng Việt Nam",
+   "minor_units": 0,
+   "conversion": "M"
+  },
+  {
+   "code": "USD",
+   "name": "Đô la Mỹ",
+   "minor_units": 2,
+   "conversion": "M"
+  },
+  {
+   "code": "EUR",
+   "name": "Euro",
+   "minor_units": 2,
+   "conversion": "M"
+  },
+  {
+   "code": "JPY",
+   "name": "Yên Nhật",
+   "minor_units": 0,
+   "conversion": "M"
+  }
+ ],
+ "vat_rates": [
+  {
+   "code": "KCT",
+   "name": "Không chịu thuế GTGT",
+   "percent": "0",
+   "valid_from": "2000-01-01",
+   "valid_to": null
+  },
+  {
+   "code": "KKKNT",
+   "name": "Không kê khai, tính nộp thuế GTGT",
+   "percent": "0",
+   "valid_from": "2000-01-01",
+   "valid_to": null
+  },
+  {
+   "code": "0",
+   "name": "Thuế suất 0%",
+   "percent": "0",
+   "valid_from": "2000-01-01",
+   "valid_to": null
+  },
+  {
+   "code": "5",
+   "name": "Thuế suất 5%",
+   "percent": "5",
+   "valid_from": "2000-01-01",
+   "valid_to": null
+  },
+  {
+   "code": "8",
+   "name": "Thuế suất 8% (giảm theo NQ 204/2025/QH15)",
+   "percent": "8",
+   "valid_from": "2025-07-01",
+   "valid_to": "2026-12-31"
+  },
+  {
+   "code": "10",
+   "name": "Thuế suất 10%",
+   "percent": "10",
+   "valid_from": "2000-01-01",
+   "valid_to": null
+  }
+ ],
+ "tax_params": {
+  "non_cash_threshold": 5000000,
+  "note": "DRAFT: ngưỡng mẫu cho chuyên gia thuế nhập theo NĐ 181/2025; đặt 0 để tắt cảnh báo"
+ },
+ "statements": {
+  "B01": {
+   "name": "Báo cáo tình hình tài chính (Mẫu số B01-DNSN, DRAFT)",
+   "kind": "balance",
+   "form": "B01-DNSN",
+   "indicators": [
+    {
+     "code": "110",
+     "name": "1. Tiền",
+     "level": 1,
+     "formula": "DuNo(111) + DuNo(112) + DuNoTDT(128)"
+    },
+    {
+     "code": "120",
+     "name": "Các khoản nợ phải thu",
+     "level": 1,
+     "formula": "DuNoChiTiet(131) + DuNoChiTiet(331) + DuNoChiTiet(136) + DuNoChiTiet(138) + DuNoChiTiet(141) + DuNoChiTiet(334) + DuNoChiTiet(336) + DuNoChiTiet(338) - DuCo(2293)"
+    },
+    {
+     "code": "130",
+     "name": "3. Hàng tồn kho",
+     "level": 1,
+     "formula": "DuNo(151) + DuNo(152) + DuNo(153) + DuNo(154) + DuNo(155) + DuNo(156) + DuNo(157) + DuNo(611) + DuNo(631) - DuCo(2294)"
+    },
+    {
+     "code": "140",
+     "name": "4. Tài sản cố định",
+     "level": 1,
+     "formula": "DuNo(211) - DuCo(2141) - DuCo(2142) - DuCo(2143)"
+    },
+    {
+     "code": "150",
+     "name": "5. Tài sản khác",
+     "level": 1,
+     "formula": "DuNo(121) + DuNo(128) - DuNoTDT(128) + DuNo(228) - DuCo(2291) - DuCo(2292) + DuNo(217) - DuCo(2147) + DuNo(241) + DuNo(242) + DuNo(133) + DuNoChiTiet(333)"
+    },
+    {
+     "code": "200",
+     "name": "TỔNG CỘNG TÀI SẢN (200 = 110 + 120 + 130 + 140 + 150)",
+     "level": 0,
+     "formula": "[110] + [120] + [130] + [140] + [150]"
+    },
+    {
+     "code": "300",
+     "name": "I. Nợ phải trả (300 = 310 + 320)",
+     "level": 1,
+     "formula": "[310] + [320]"
+    },
+    {
+     "code": "310",
+     "name": "Các khoản nợ phải trả",
+     "level": 2,
+     "formula": "DuCoChiTiet(331) + DuCoChiTiet(131) + DuCoChiTiet(334) + DuCo(335) + DuCoChiTiet(336) + DuCoChiTiet(338) + DuCoChiTiet(136) + DuCoChiTiet(138) + DuCoChiTiet(141) + DuCo(341) + DuCo(352) + DuCo(353) + DuCo(356)"
+    },
+    {
+     "code": "320",
+     "name": "2. Thuế và các khoản phải nộp Nhà nước",
+     "level": 2,
+     "formula": "DuCoChiTiet(333)"
+    },
+    {
+     "code": "400",
+     "name": "II. Vốn chủ sở hữu (400 = 410 + 420 + 430)",
+     "level": 1,
+     "formula": "[410] + [420] + [430]"
+    },
+    {
+     "code": "410",
+     "name": "Vốn đầu tư của chủ sở hữu",
+     "level": 2,
+     "formula": "DuCo(411) - DuNo(411) + DuCo(419) - DuNo(419)"
+    },
+    {
+     "code": "420",
+     "name": "2. Lợi nhuận sau thuế chưa phân phối",
+     "level": 2,
+     "formula": "DuCo(421) - DuNo(421) + KqChuaKetChuyen() + DuNo(611) + DuNo(631) + DuCo(413) - DuNo(413)"
+    },
+    {
+     "code": "430",
+     "name": "3. Các quỹ thuộc vốn chủ sở hữu",
+     "level": 2,
+     "formula": "DuCo(418) - DuNo(418)"
+    },
+    {
+     "code": "500",
+     "name": "TỔNG CỘNG NGUỒN VỐN (500 = 300 + 400)",
+     "level": 0,
+     "formula": "[300] + [400]"
+    }
+   ],
+   "checks": [
+    {
+     "name": "Tổng tài sản = tổng nguồn vốn",
+     "left": "200",
+     "right": "500"
+    }
+   ]
+  },
+  "B02": {
+   "name": "Báo cáo kết quả hoạt động kinh doanh (Mẫu số B02-DNSN, DRAFT)",
+   "kind": "flow",
+   "form": "B02-DNSN",
+   "indicators": [
+    {
+     "code": "01",
+     "name": "Doanh thu và thu nhập thuần",
+     "level": 1,
+     "formula": "(PsCo(511, doi_ung_tru: 911) - PsNo(511, doi_ung_tru: 911)) + (PsCo(515, doi_ung_tru: 911) - PsNo(515, doi_ung_tru: 911)) + (PsCo(711, doi_ung_tru: 911) - PsNo(711, doi_ung_tru: 911))"
+    },
+    {
+     "code": "02",
+     "name": "Các khoản chi phí",
+     "level": 1,
+     "formula": "(PsNo(632, doi_ung_tru: 911) - PsCo(632, doi_ung_tru: 911)) + (PsNo(635, doi_ung_tru: 911) - PsCo(635, doi_ung_tru: 911)) + (PsNo(642, doi_ung_tru: 911) - PsCo(642, doi_ung_tru: 911)) + (PsNo(811, doi_ung_tru: 911) - PsCo(811, doi_ung_tru: 911))"
+    },
+    {
+     "code": "03",
+     "name": "Lợi nhuận kế toán trước thuế TNDN",
+     "level": 1,
+     "formula": "[01] - [02]"
+    },
+    {
+     "code": "10",
+     "name": "4. Chi phí thuế thu nhập doanh nghiệp",
+     "level": 1,
+     "formula": "PsNo(821, doi_ung_tru: 911) - PsCo(821, doi_ung_tru: 911)"
+    },
+    {
+     "code": "20",
+     "name": "Lợi nhuận sau thuế TNDN",
+     "level": 1,
+     "formula": "[03] - [10]"
+    }
+   ],
+   "checks": [],
+   "profit": "20"
+  }
+ },
+ "closing": {
+  "transfers": [],
+  "result": "911",
+  "retained": "4212",
+  "retained_prev": "4211"
+ }
+}

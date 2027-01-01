@@ -1,0 +1,9 @@
+#!/bin/sh
+# REQ-0.6: refuse a commit that is not formatted or does not pass clippy and the encoding check.
+# Install with: powershell scripts\install-hooks.ps1
+export PYTHONUTF8=1
+if [ -d "/c/tools/mingw64/bin" ]; then PATH="/c/tools/mingw64/bin:$PATH"; fi
+PATH="$HOME/.cargo/bin:$PATH"
+cargo fmt --all --check || { echo "pre-commit: cargo fmt --all"; exit 1; }
+cargo clippy --workspace --all-targets -- -D warnings || { echo "pre-commit: clippy failed"; exit 1; }
+python scripts/check_encoding.py || { echo "pre-commit: encoding check failed"; exit 1; }

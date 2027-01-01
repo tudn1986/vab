@@ -1,0 +1,68 @@
+{
+  "goi": "TT133",
+  "bao_cao": "B02",
+  "mau": "B02-DNN",
+  "van_ban": "Thông tư 133/2016/TT-BTC",
+  "phu_luc": "",
+  "trang": "",
+  "ngay_van_ban": "2016-08-26",
+  "ngay_hieu_luc": "2017-01-01",
+  "ngay_doi_chieu": "2026-12-30",
+  "ma_bam": "a44e8aa33c7b67b44c81eae7541e558c",
+  "ngoai_le": [],
+  "lech_da_biet": [],
+  "nguon": [
+    {
+      "don_vi": "ketoanthienung.net",
+      "dia_chi": "https://ketoanthienung.net/cach-lap-bao-cao-ket-qua-hoat-dong-kinh-doanh-theo-thong-tu-133.htm",
+      "ngay_lay": "2026-12-30",
+      "loai": "ban_cong_khai",
+      "ma_bam_tep_goc": "",
+      "ghi_chu": "",
+      "chi_tieu": [
+        ["01", "Doanh thu bán hàng và cung cấp dịch vụ", ""],
+        ["02", "Các khoản giảm trừ doanh thu", ""],
+        ["10", "Doanh thu thuần về bán hàng và cung cấp dịch vụ", "01-02"],
+        ["11", "Giá vốn hàng bán", ""],
+        ["20", "Lợi nhuận gộp về bán hàng và cung cấp dịch vụ", "10-11"],
+        ["21", "Doanh thu hoạt động tài chính", ""],
+        ["22", "Chi phí tài chính", ""],
+        ["23", "Chi phí lãi vay", ""],
+        ["24", "Chi phí quản lý kinh doanh", ""],
+        ["30", "Lợi nhuận thuần từ hoạt động kinh doanh", "20 + 21 - 22 - 24"],
+        ["31", "Thu nhập khác", ""],
+        ["32", "Chi phí khác", ""],
+        ["40", "Lợi nhuận khác", "31 - 32"],
+        ["50", "Tổng lợi nhuận kế toán trước thuế", "30 + 40"],
+        ["51", "Chi phí thuế TNDN", ""],
+        ["60", "Lợi nhuận sau thuế thu nhập doanh nghiệp", "50 - 51"]
+      ]
+    },
+    {
+      "don_vi": "luatminhkhue.vn",
+      "dia_chi": "https://www.luatminhkhue.vn/huong-dan-lap-bao-cao-tai-chinh-theo-thong-tu-133-2017-tt-btc--bo-mau-b01a-dnn-.aspx",
+      "ngay_lay": "2026-12-30",
+      "loai": "ban_cong_khai",
+      "ma_bam_tep_goc": "",
+      "ghi_chu": "Tiêu đề trang ghi nhầm số Thông tư là 133/2017; nội dung ghi 133/2016.",
+      "chi_tieu": [
+        ["01", "1. Doanh thu bán hàng và cung cấp dịch vụ", ""],
+        ["02", "2. Các khoản giảm trừ doanh thu", ""],
+        ["10", "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ", "01 - 02"],
+        ["11", "4. Giá vốn hàng bán", ""],
+        ["20", "5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ", "10 - 11"],
+        ["21", "6. Doanh thu hoạt động tài chính", ""],
+        ["22", "7. Chi phí tài chính", ""],
+        ["23", "- Trong đó: Chi phí lãi vay", ""],
+        ["24", "8. Chi phí quản lý kinh doanh", ""],
+        ["30", "9. Lợi nhuận thuần từ hoạt động kinh doanh", "20 + 21 - 22 - 24"],
+        ["31", "10. Thu nhập khác", ""],
+        ["32", "11. Chi phí khác", ""],
+        ["40", "12. Lợi nhuận khác", "31 - 32"],
+        ["50", "13. Tổng lợi nhuận kế toán trước thuế", "30 + 40"],
+        ["51", "14. Chi phí thuế TNDN", ""],
+        ["60", "15. Lợi nhuận sau thuế thu nhập doanh nghiệp", "50 - 51"]
+      ]
+    }
+  ]
+}

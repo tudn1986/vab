@@ -1,0 +1,2 @@
+Bản sao lưu tự động (VACUUM INTO) khi thoát chương trình, khi bấm "Sao lưu ngay" và trước khi khôi phục.
+Giữ 10 bản mới nhất và mỗi ngày một bản trong 30 ngày. Tệp *-before-restore.vab không bị xóa tự động.

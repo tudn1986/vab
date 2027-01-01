@@ -1,0 +1,15 @@
+account,name,nature
+111,Tiền mặt,debit
+112,Tiền gửi ngân hàng,debit
+131,Phải thu của khách hàng,debit
+133,Thuế GTGT được khấu trừ,debit
+156,Hàng hóa,debit
+331,Phải trả cho người bán,credit
+3331,Thuế GTGT phải nộp,credit
+411,Vốn đầu tư của chủ sở hữu,credit
+421,Lợi nhuận sau thuế chưa phân phối,credit
+511,Doanh thu bán hàng và cung cấp dịch vụ,credit
+632,Giá vốn hàng bán,debit
+641,Chi phí bán hàng,debit
+642,Chi phí quản lý doanh nghiệp,debit
+911,Xác định kết quả kinh doanh,credit

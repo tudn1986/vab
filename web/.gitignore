@@ -1,0 +1,7 @@
+node_modules
+dist
+*.log
+.env
+setup.json
+dist-0.2.2/
+dist-next/

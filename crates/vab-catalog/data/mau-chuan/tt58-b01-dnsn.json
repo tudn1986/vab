@@ -1,0 +1,64 @@
+{
+  "goi": "TT58",
+  "bao_cao": "B01",
+  "mau": "B01-DNSN",
+  "van_ban": "Thông tư 58/2026/TT-BTC",
+  "phu_luc": "",
+  "trang": "",
+  "ngay_van_ban": "2026-05-25",
+  "ngay_hieu_luc": "2026-07-01",
+  "ngay_doi_chieu": "2026-12-30",
+  "ma_bam": "06e8deed9779da578998a1b9c8cc1619",
+  "ngoai_le": [],
+  "lech_da_biet": [],
+  "nguon": [
+    {
+      "don_vi": "ketoanthienung.org",
+      "dia_chi": "https://ketoanthienung.org/tin-tuc/cach-lap-bao-cao-tai-chinh-cho-doanh-nghiep-sieu-nho.htm",
+      "ngay_lay": "2026-12-30",
+      "loai": "ban_cong_khai",
+      "ma_bam_tep_goc": "",
+      "ghi_chu": "",
+      "chi_tieu": [
+        ["110", "Tiền", ""],
+        ["120", "Các khoản nợ phải thu", ""],
+        ["130", "Hàng tồn kho", ""],
+        ["140", "Tài sản cố định", ""],
+        ["150", "Tài sản khác", ""],
+        ["200", "TỔNG CỘNG TÀI SẢN", "110 + 120 + 130 + 140 + 150"],
+        ["300", "I. Nợ phải trả", "310 + 320"],
+        ["310", "Các khoản nợ phải trả", ""],
+        ["320", "Thuế và các khoản phải nộp Nhà nước", ""],
+        ["400", "II. Vốn chủ sở hữu", "410 + 420 + 430"],
+        ["410", "Vốn đầu tư của chủ sở hữu", ""],
+        ["420", "Lợi nhuận sau thuế chưa phân phối", ""],
+        ["430", "Các quỹ thuộc vốn chủ sở hữu", ""],
+        ["500", "TỔNG CỘNG NGUỒN VỐN", "300 + 400"]
+      ]
+    },
+    {
+      "don_vi": "lawplayer.com",
+      "dia_chi": "https://lawplayer.com/vn/act/vn-congbao-469663",
+      "ngay_lay": "2026-12-30",
+      "loai": "ban_cong_khai",
+      "ma_bam_tep_goc": "",
+      "ghi_chu": "Trang đăng lại công báo; mã lấy ở phần hướng dẫn vì bảng của trang thiếu cột mã.",
+      "chi_tieu": [
+        ["110", "Tiền", ""],
+        ["120", "Các khoản nợ phải thu", ""],
+        ["130", "Hàng tồn kho", ""],
+        ["140", "Tài sản cố định", ""],
+        ["150", "Tài sản khác", ""],
+        ["200", "TỔNG CỘNG TÀI SẢN", "110 + 120 + 130 + 140 + 150"],
+        ["300", "Nợ phải trả", "310 + 320"],
+        ["310", "Các khoản nợ phải trả", ""],
+        ["320", "Thuế và các khoản phải nộp Nhà nước", ""],
+        ["400", "Vốn chủ sở hữu", "410 + 420 + 430"],
+        ["410", "Vốn đầu tư của chủ sở hữu", ""],
+        ["420", "Lợi nhuận sau thuế chưa phân phối", ""],
+        ["430", "Các quỹ thuộc vốn chủ sở hữu", ""],
+        ["500", "TỔNG CỘNG NGUỒN VỐN", "300 + 400"]
+      ]
+    }
+  ]
+}

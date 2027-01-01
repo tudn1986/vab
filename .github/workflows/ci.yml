@@ -1,0 +1,104 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_call:
+    inputs:
+      so_bo_so:
+        description: Số bộ sổ sinh ngẫu nhiên để so với cách tính độc lập
+        type: number
+        default: 20
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: 1.100.0
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: cd web && npm ci --no-audit --no-fund
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace --no-fail-fast
+      - run: cd web && npm run typecheck && npm test
+      - run: bash scripts/build-web.sh
+      - run: git diff --exit-code -- apps/vab-server/ui-web
+      - run: cargo build --locked -p vab-server
+      - name: So gói quy tắc với bảng mẫu chuẩn (kiểm thử mau_chuan của vab-catalog)
+        run: |
+          if [ ! -d crates/vab-catalog/data/mau-chuan ]; then echo "::notice::Bỏ qua: chưa có crates/vab-catalog/data/mau-chuan"; exit 0; fi
+          cargo test --locked -p vab-catalog mau_chuan 2>&1 | tee mau-chuan.log
+          grep -Eq 'ok\. [1-9][0-9]* passed' mau-chuan.log
+      - name: Kiểm tệp XML tờ khai theo lược đồ (kiểm thử luoc_do của vab-reports)
+        run: |
+          if ! ls crates/vab-reports/luoc-do/*.xsd >/dev/null 2>&1; then echo "::notice::Bỏ qua: chưa có lược đồ trong crates/vab-reports/luoc-do"; exit 0; fi
+          cargo test --locked -p vab-reports luoc_do 2>&1 | tee luoc-do.log
+          grep -Eq 'ok\. [1-9][0-9]* passed' luoc-do.log
+      - name: Bộ số liệu chuẩn và sổ sinh ngẫu nhiên
+        env:
+          SO_BO_SO: ${{ inputs.so_bo_so || 20 }}
+        run: |
+          if [ ! -f tests/golden/chay.sh ]; then echo "::notice::Bỏ qua: chưa có tests/golden/chay.sh"; exit 0; fi
+          bash tests/golden/chay.sh "$SO_BO_SO"
+  thu-vien:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: 1.100.0
+      - name: Cài cargo-audit 0.23.0, cargo-deny 0.22.3
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLo audit.tgz 'https://github.com/rustsec/rustsec/releases/download/cargo-audit%2Fv0.23.0/cargo-audit-x86_64-unknown-linux-musl-v0.23.0.tgz'
+          curl -fsSLo deny.tgz 'https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/cargo-deny-0.22.3-x86_64-unknown-linux-musl.tar.gz'
+          echo '4f01c74ed84b2dffd0b1d37012a62cdf2a92c96e25bdf8eec7fcc0d4d3eb7811  audit.tgz' | sha256sum -c
+          echo 'f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c  deny.tgz' | sha256sum -c
+          mkdir -p cong-cu
+          tar xzf audit.tgz -C cong-cu --strip-components=1
+          tar xzf deny.tgz -C cong-cu --strip-components=1
+          echo "$RUNNER_TEMP/cong-cu" >> "$GITHUB_PATH"
+      - name: Cảnh báo bỏ qua phải còn hạn xem lại
+        run: |
+          nay="$(date +%F)"; hong=0
+          while IFS= read -r dong; do
+            han="$(sed -n 's/.*xem lại trước \([0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}\).*/\1/p' <<<"$dong")"
+            if [ -z "$han" ] || [[ ! "$nay" < "$han" ]]; then echo "::error file=deny.toml::Thiếu hạn hoặc đã quá hạn xem lại: $dong"; hong=1; fi
+          done < <(grep -v '^ *#' deny.toml | grep 'RUSTSEC-' || true)
+          exit "$hong"
+      - name: cargo audit
+        run: |
+          mapfile -t bo_qua < <(grep -v '^ *#' deny.toml | grep -o 'RUSTSEC-[0-9]*-[0-9]*' | sed 's/^/--ignore=/' || true)
+          cargo audit --deny yanked "${bo_qua[@]}"
+      - run: cargo deny check
+      - run: cd web && npm audit --package-lock-only
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: 1.100.0
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace --no-fail-fast
