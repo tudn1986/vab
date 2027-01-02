@@ -80,9 +80,11 @@ Chính sách là quy định do kế toán trưởng đặt, để VAB biết kh
 
 ## 11.7 Mạng và bảo mật
 
-- **Chia sẻ trong mạng LAN** cho phép máy khác trong mạng truy cập dữ liệu qua trình duyệt. Kết nối trong mạng nội bộ hiện **không mã hóa**. Chỉ dùng cho thử nghiệm.
-- Chưa nên nhập dữ liệu thật qua mạng khi chưa có mã hóa HTTPS.
-- **Kết nối máy chủ VAB khác:** mật khẩu quản trị đi qua mạng. Không dùng khi mạng chưa được mã hóa.
+- **Chia sẻ trong mạng LAN** cho phép máy khác trong mạng truy cập dữ liệu qua trình duyệt. Kết nối được mã hóa **HTTPS** (mặc định bật). Mỗi máy khác cài chứng chỉ gốc của máy chủ một lần và so "dấu vân tay" với số hiện trên máy chủ.
+- Nếu tắt HTTPS, mật khẩu và số liệu đi qua mạng ở dạng đọc được. Không tắt khi dùng dữ liệu thật.
+- Cổng mặc định là 2945. Máy chủ không tự đổi cổng: cổng bị chương trình khác chiếm thì VAB chỉ chạy trên máy chủ và báo tên chương trình.
+- **Kết nối máy chủ VAB khác:** nhập địa chỉ hoặc tên máy chủ, ví dụ `192.168.1.10`.
+- **Dừng máy chủ khi còn người dùng:** chọn **Báo trước 5 phút** để mọi máy thấy đồng hồ đếm ngược, hoặc **Dừng ngay**.
 - Tệp tải lên được VAB kiểm tra trước khi nạp: tệp hỏng hoặc không phải dữ liệu VAB bị từ chối.
-- Khi chạy máy chủ VAB, kiểm tra cấu hình chặn tạo dữ liệu mới từ xa (tham số `--no-setup`) trước khi mở mạng. Nếu thiếu cấu hình này, người chưa đăng nhập trong mạng có thể tải tệp lên.
+- Mặc định, máy khác không tạo được dữ liệu mới và không mở được tệp sao lưu trên máy chủ. Chỉ thêm tham số `--setup-from-lan` khi thật sự cần.
 - Không bật chế độ phát triển (Development) trên máy chủ dùng thật.

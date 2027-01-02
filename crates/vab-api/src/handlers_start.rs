@@ -14,7 +14,6 @@ use vab_store_sqlite::read_registry;
 
 type St = State<Arc<AppState>>;
 
-pub const DEFAULT_LAN_PORT: u16 = 8686;
 pub const DEFAULT_PORT: u16 = 2945;
 pub const FALLBACK_PORT: u16 = 8686;
 
@@ -35,6 +34,7 @@ pub struct ServerSetup {
     pub fingerprint: Option<String>,
     pub ca_download: bool,
     pub https_error: Option<String>,
+    pub port_fixed: bool,
     pub backup_dirs: Vec<PathBuf>,
 }
 
@@ -148,7 +148,9 @@ fn info_out(st: &AppState, here: bool) -> StartInfoOut {
     });
     let cfg = read_server_config(&root(st));
     let saved_port = cfg.port.unwrap_or(DEFAULT_PORT);
-    let restart_needed = here && (cfg.lan != s.lan || (s.lan && cfg.https_on() != s.https));
+    let restart_needed = here
+        && (cfg.lan != s.lan
+            || (s.lan && (cfg.https_on() != s.https || (!s.port_fixed && saved_port != s.port))));
     StartInfoOut {
         version: env!("CARGO_PKG_VERSION").into(),
         on_server: here,
@@ -277,16 +279,18 @@ pub struct ProbeOut {
     pub own_certificate: bool,
 }
 
-pub fn normalize_address(address: &str) -> Result<String, &'static str> {
+fn split_address(
+    address: &str,
+) -> Result<(Option<&'static str>, String, Option<u16>), &'static str> {
     let a = address.trim();
     let (scheme, rest) = if let Some(r) = a.strip_prefix("http://") {
-        ("http", r)
+        (Some("http"), r)
     } else if let Some(r) = a.strip_prefix("https://") {
-        ("https", r)
+        (Some("https"), r)
     } else if a.contains("://") {
         return Err("Địa chỉ cần bắt đầu bằng http:// hoặc https://.");
     } else {
-        ("http", a)
+        (None, a)
     };
     let host_port = rest.split(['/', '?', '#']).next().unwrap_or("");
     if host_port.is_empty() || host_port.len() > 100 {
@@ -318,22 +322,103 @@ pub fn normalize_address(address: &str) -> Result<String, &'static str> {
         }
         (h.to_ascii_lowercase(), p)
     };
-    let port: u16 = match port {
-        Some(p) => p
-            .parse()
-            .ok()
-            .filter(|&p: &u16| p > 0)
-            .ok_or("Cổng không hợp lệ.")?,
-        None if scheme == "https" => 443,
-        None => DEFAULT_LAN_PORT,
+    let port = match port {
+        Some(p) => Some(
+            p.parse()
+                .ok()
+                .filter(|&p: &u16| p > 0)
+                .ok_or("Cổng không hợp lệ.")?,
+        ),
+        None => None,
     };
-    Ok(format!("{scheme}://{host}:{port}"))
+    Ok((scheme, host, port))
+}
+
+pub fn normalize_address(address: &str) -> Result<String, &'static str> {
+    let (scheme, host, port) = split_address(address)?;
+    let port = port.unwrap_or(if scheme == Some("https") {
+        443
+    } else {
+        DEFAULT_PORT
+    });
+    Ok(format!("{}://{host}:{port}", scheme.unwrap_or("https")))
+}
+
+pub fn address_candidates(address: &str) -> Result<Vec<String>, &'static str> {
+    let (scheme, host, port) = split_address(address)?;
+    let schemes: &[&str] = match scheme {
+        Some("http") => &["http"],
+        Some(_) => &["https"],
+        None => &["https", "http"],
+    };
+    let mut out = Vec::new();
+    for s in schemes {
+        let ports: Vec<u16> = match (port, scheme) {
+            (Some(p), _) => vec![p],
+            (None, Some("https")) => vec![443, DEFAULT_PORT, FALLBACK_PORT],
+            (None, Some(_)) => vec![DEFAULT_PORT, FALLBACK_PORT, 80],
+            (None, None) => vec![DEFAULT_PORT, FALLBACK_PORT],
+        };
+        out.extend(ports.iter().map(|p| format!("{s}://{host}:{p}")));
+    }
+    if scheme.is_none() && port.is_none() {
+        out.push(format!("https://{host}:443"));
+    }
+    Ok(out)
 }
 
 #[derive(Deserialize)]
 struct RemoteHealth {
     status: String,
     version: String,
+}
+
+enum ProbeMiss {
+    Unreachable,
+    NotVab,
+}
+
+fn probe_client(accept_own_certificate: bool) -> Result<reqwest::Client, AppError> {
+    reqwest::Client::builder()
+        .no_proxy()
+        .redirect(reqwest::redirect::Policy::none())
+        .connect_timeout(Duration::from_secs(3))
+        .timeout(Duration::from_secs(5))
+        .danger_accept_invalid_certs(accept_own_certificate)
+        .build()
+        .map_err(AppError::internal)
+}
+
+async fn probe_one(base: String) -> Result<(String, bool), ProbeMiss> {
+    let health = format!("{base}/api/v1/health");
+    let get = |own: bool| {
+        let health = health.clone();
+        async move {
+            probe_client(own)
+                .map_err(|_| ProbeMiss::Unreachable)?
+                .get(&health)
+                .send()
+                .await
+                .map_err(|_| ProbeMiss::Unreachable)
+        }
+    };
+    let (res, own_certificate) = match get(false).await {
+        Ok(r) => (r, false),
+        Err(_) if base.starts_with("https://") => (get(true).await?, true),
+        Err(e) => return Err(e),
+    };
+    if !res.status().is_success() {
+        return Err(ProbeMiss::NotVab);
+    }
+    let bytes = res.bytes().await.map_err(|_| ProbeMiss::Unreachable)?;
+    if bytes.len() > 4096 {
+        return Err(ProbeMiss::NotVab);
+    }
+    let h: RemoteHealth = serde_json::from_slice(&bytes).map_err(|_| ProbeMiss::NotVab)?;
+    if h.status != "ok" || h.version.len() > 40 {
+        return Err(ProbeMiss::NotVab);
+    }
+    Ok((h.version, own_certificate))
 }
 
 pub(crate) async fn probe(
@@ -343,61 +428,42 @@ pub(crate) async fn probe(
     if !here {
         return Err(only_on_server());
     }
-    let base = normalize_address(&b.address).map_err(invalid)?;
-    let unreachable = || {
-        ApiError(AppError::bad_request(
-            "server_unreachable",
-            format!(
-                "Không kết nối được {base}. Kiểm tra máy chủ đã bật VAB và chia sẻ trong mạng LAN, đúng cổng, tường lửa cho phép."
-            ),
-        ))
-    };
-    let client = |own: bool| {
-        reqwest::Client::builder()
-            .no_proxy()
-            .redirect(reqwest::redirect::Policy::none())
-            .connect_timeout(Duration::from_secs(3))
-            .timeout(Duration::from_secs(5))
-            .danger_accept_invalid_certs(own)
-            .build()
-            .map_err(AppError::internal)
-    };
-    let health = format!("{base}/api/v1/health");
-    let (res, own_certificate) = match client(false)?.get(&health).send().await {
-        Ok(r) => (r, false),
-        Err(_) if base.starts_with("https://") => (
-            client(true)?
-                .get(&health)
-                .send()
-                .await
-                .map_err(|_| unreachable())?,
-            true,
-        ),
-        Err(_) => return Err(unreachable()),
-    };
-    let not_vab = || {
-        ApiError(AppError::bad_request(
+    let bases = address_candidates(&b.address).map_err(invalid)?;
+    let tries: Vec<_> = bases
+        .iter()
+        .map(|base| (base.clone(), tokio::spawn(probe_one(base.clone()))))
+        .collect();
+    let mut not_vab = None;
+    for (base, t) in tries {
+        match t.await.map_err(AppError::internal)? {
+            Ok((version, own_certificate)) => {
+                let mine = env!("CARGO_PKG_VERSION");
+                return Ok(Json(ProbeOut {
+                    url: format!("{base}/"),
+                    same_version: version == mine,
+                    version,
+                    own_certificate,
+                }));
+            }
+            Err(ProbeMiss::NotVab) => {
+                not_vab.get_or_insert(base);
+            }
+            Err(ProbeMiss::Unreachable) => {}
+        }
+    }
+    Err(ApiError(match not_vab {
+        Some(base) => AppError::bad_request(
             "not_vab_server",
             format!("{base} trả lời nhưng không phải máy chủ VAB."),
-        ))
-    };
-    if !res.status().is_success() {
-        return Err(not_vab());
-    }
-    let bytes = res.bytes().await.map_err(|_| unreachable())?;
-    if bytes.len() > 4096 {
-        return Err(not_vab());
-    }
-    let h: RemoteHealth = serde_json::from_slice(&bytes).map_err(|_| not_vab())?;
-    if h.status != "ok" || h.version.len() > 40 {
-        return Err(not_vab());
-    }
-    let mine = env!("CARGO_PKG_VERSION");
-    Ok(Json(ProbeOut {
-        url: format!("{base}/"),
-        same_version: h.version == mine,
-        version: h.version,
-        own_certificate,
+        ),
+        None => AppError::bad_request(
+            "server_unreachable",
+            format!(
+                "Không kết nối được máy chủ VAB ở “{}”. Đã thử {}. Kiểm tra máy chủ đã bật VAB và chia sẻ trong mạng LAN, đúng địa chỉ, tường lửa cho phép.",
+                b.address.trim(),
+                bases.join(", ")
+            ),
+        ),
     }))
 }
 
@@ -547,7 +613,7 @@ mod tests {
     fn addresses_are_normalized_or_refused() {
         assert_eq!(
             normalize_address("192.168.1.10").unwrap(),
-            "http://192.168.1.10:8686"
+            "https://192.168.1.10:2945"
         );
         assert_eq!(
             normalize_address(" http://May-Chu:9000/ ").unwrap(),
@@ -559,7 +625,7 @@ mod tests {
         );
         assert_eq!(
             normalize_address("[fe80::1]:8686").unwrap(),
-            "http://[fe80::1]:8686"
+            "https://[fe80::1]:8686"
         );
         for bad in [
             "",
@@ -573,6 +639,37 @@ mod tests {
         ] {
             assert!(normalize_address(bad).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn a_short_address_tries_https_first_and_both_ports() {
+        assert_eq!(
+            address_candidates("ketoan-pc").unwrap(),
+            [
+                "https://ketoan-pc:2945",
+                "https://ketoan-pc:8686",
+                "http://ketoan-pc:2945",
+                "http://ketoan-pc:8686",
+                "https://ketoan-pc:443",
+            ]
+        );
+        assert_eq!(
+            address_candidates("192.168.1.10:2945").unwrap(),
+            ["https://192.168.1.10:2945", "http://192.168.1.10:2945"]
+        );
+        assert_eq!(
+            address_candidates("http://192.168.1.10").unwrap(),
+            [
+                "http://192.168.1.10:2945",
+                "http://192.168.1.10:8686",
+                "http://192.168.1.10:80",
+            ]
+        );
+        assert_eq!(
+            address_candidates("https://vab.example.vn/").unwrap()[0],
+            "https://vab.example.vn:443"
+        );
+        assert!(address_candidates("a b").is_err());
     }
 
     #[test]

@@ -103,6 +103,7 @@ pub struct AppState {
     pub secrets_dir: PathBuf,
     dbs: RwLock<HashMap<String, Db>>,
     pub shutdown: Notify,
+    planned_stop: std::sync::Mutex<PlannedStop>,
     pub(crate) gdt: gdt::Gdt,
     pub(crate) gdt_account: std::sync::Mutex<()>,
     pub(crate) tvan: tvan::Tvan,
@@ -123,6 +124,7 @@ impl AppState {
             secrets_dir: secrets_dir.to_owned(),
             dbs: RwLock::new(HashMap::new()),
             shutdown: Notify::new(),
+            planned_stop: Default::default(),
             gdt: gdt::Gdt::default(),
             gdt_account: Default::default(),
             tvan: Default::default(),
@@ -188,6 +190,56 @@ impl AppState {
         self.dbs.write().await.remove(code)
     }
 
+    pub(crate) async fn open_dbs(&self) -> Vec<(String, Db)> {
+        self.dbs
+            .read()
+            .await
+            .iter()
+            .map(|(k, v)| (k.clone(), v.clone()))
+            .collect()
+    }
+
+    pub fn schedule_stop(self: &Arc<Self>, delay: Duration) {
+        let Ok(mut p) = self.planned_stop.lock() else {
+            return;
+        };
+        p.number += 1;
+        p.at = Some(tokio::time::Instant::now() + delay);
+        let (number, state) = (p.number, self.clone());
+        drop(p);
+        tokio::spawn(async move {
+            tokio::time::sleep(delay).await;
+            let due = state
+                .planned_stop
+                .lock()
+                .is_ok_and(|p| p.number == number && p.at.is_some());
+            if !due {
+                return;
+            }
+            for (code, r) in state.backup_all().await {
+                if let Err(e) = r {
+                    tracing::error!("backup {code} failed: {e}");
+                }
+            }
+            state.shutdown.notify_one();
+        });
+    }
+
+    pub fn cancel_stop(&self) {
+        if let Ok(mut p) = self.planned_stop.lock() {
+            p.number += 1;
+            p.at = None;
+        }
+    }
+
+    pub fn stop_in_seconds(&self) -> Option<u64> {
+        let at = self.planned_stop.lock().ok()?.at?;
+        Some(
+            at.saturating_duration_since(tokio::time::Instant::now())
+                .as_secs(),
+        )
+    }
+
     pub async fn backup_all(&self) -> Vec<(String, Result<PathBuf, AppError>)> {
         let open: Vec<(String, Db)> = self
             .dbs
@@ -213,6 +265,12 @@ impl AppState {
             d.close().await;
         }
     }
+}
+
+#[derive(Default)]
+struct PlannedStop {
+    number: u64,
+    at: Option<tokio::time::Instant>,
 }
 
 fn restoring() -> AppError {

@@ -2,6 +2,7 @@
 
 mod guard;
 mod lan;
+mod port_owner;
 mod tls;
 
 use anyhow::{Context, Result};
@@ -176,7 +177,7 @@ fn parse_args() -> Result<Args> {
                 .push(it.next().context("--allow-host cần giá trị host[:cổng]")?),
             "--help" | "-h" => {
                 println!(
-                    "vab [--root <thư mục>] [--port <cổng>] [--no-browser] [--bind <ip>] [--allow-host <host:cổng>]... [--no-setup] [--lan | --no-lan] [--setup-from-lan] [--behind-proxy] [--backup-dir <thư mục>]... [--https | --no-https] [--background]\nvab --stop | --shortcut <1-6> | --autostart on|off\n  --no-setup: khóa việc tạo dữ liệu kế toán mới\n  --lan: cho máy khác trong mạng LAN dùng dữ liệu trên máy này (nghe 0.0.0.0, cổng {DEFAULT_PORT}; cổng {DEFAULT_PORT} bận thì tự chuyển {FALLBACK_PORT})\n  --setup-from-lan: máy khác trong mạng cũng được tạo dữ liệu, mở bản sao lưu\n  --behind-proxy: có proxy (nginx, Caddy, đường hầm SSH) trên cùng máy; không yêu cầu nào được coi là từ chính máy chủ\n  --backup-dir: thư mục mà quản trị dữ liệu ở máy khác được chọn để chép bản sao lưu sang; ghi được nhiều lần\n  --https / --no-https: HTTPS cho máy khác trong mạng LAN (mặc định bật; chứng chỉ ở <root>/tls); không bật được thì VAB chỉ phục vụ trên máy này\n  --background: chạy ngầm, không cửa sổ, không mở trình duyệt; dừng bằng vab --stop\n  --stop: dừng VAB đang chạy trên máy này (sao lưu trước khi dừng)\n  --shortcut <1-6>: lối tắt VAB trên màn hình nền với biểu tượng đã chọn (Windows)\n  --autostart on|off: chạy VAB ngầm khi đăng nhập Windows\n  Dữ liệu: <root>/data, sao lưu: <root>/backups, nhật ký: <root>/logs"
+                    "vab [--root <thư mục>] [--port <cổng>] [--no-browser] [--bind <ip>] [--allow-host <host:cổng>]... [--no-setup] [--lan | --no-lan] [--setup-from-lan] [--behind-proxy] [--backup-dir <thư mục>]... [--https | --no-https] [--background]\nvab --stop | --shortcut <1-6> | --autostart on|off\n  --no-setup: khóa việc tạo dữ liệu kế toán mới\n  --lan: cho máy khác trong mạng LAN dùng dữ liệu trên máy này (nghe 0.0.0.0, cổng {DEFAULT_PORT}; cổng bận thì chỉ phục vụ trên máy này và báo lý do)\n  --setup-from-lan: máy khác trong mạng cũng được tạo dữ liệu, mở bản sao lưu\n  --behind-proxy: có proxy (nginx, Caddy, đường hầm SSH) trên cùng máy; không yêu cầu nào được coi là từ chính máy chủ\n  --backup-dir: thư mục mà quản trị dữ liệu ở máy khác được chọn để chép bản sao lưu sang; ghi được nhiều lần\n  --https / --no-https: HTTPS cho máy khác trong mạng LAN (mặc định bật; chứng chỉ ở <root>/tls); không bật được thì VAB chỉ phục vụ trên máy này\n  --background: chạy ngầm, không cửa sổ, không mở trình duyệt; dừng bằng vab --stop\n  --stop: dừng VAB đang chạy trên máy này (sao lưu trước khi dừng)\n  --shortcut <1-6>: lối tắt VAB trên màn hình nền với biểu tượng đã chọn (Windows)\n  --autostart on|off: chạy VAB ngầm khi đăng nhập Windows\n  Dữ liệu: <root>/data, sao lưu: <root>/backups, nhật ký: <root>/logs"
                 );
                 std::process::exit(0);
             }
@@ -446,6 +447,15 @@ fn readable_by_others(root: &Path) -> Vec<PathBuf> {
     }
 }
 
+async fn local_listener(ip: IpAddr) -> Result<tokio::net::TcpListener> {
+    match tokio::net::TcpListener::bind((ip, FALLBACK_PORT)).await {
+        Ok(l) => Ok(l),
+        Err(_) => tokio::net::TcpListener::bind((ip, 0))
+            .await
+            .context("không mở được cổng"),
+    }
+}
+
 fn lan_ip() -> Option<IpAddr> {
     let s = std::net::UdpSocket::bind(("0.0.0.0", 0)).ok()?;
     s.connect(("192.0.2.1", 9)).ok()?;
@@ -505,7 +515,7 @@ async fn main() -> Result<()> {
     let host = if lan { tls::host_name() } else { None };
     let mut my_ip = if lan { lan_ip() } else { None };
     let mut https_error = None;
-    let tls = if https {
+    let mut tls = if https {
         let mut dns: Vec<String> = host.iter().cloned().collect();
         let mut ips: Vec<IpAddr> = my_ip.into_iter().collect();
         for h in &args.allow_hosts {
@@ -541,6 +551,23 @@ async fn main() -> Result<()> {
     let mut port_warning: Option<String> = None;
     let listener = match tokio::net::TcpListener::bind((args.bind, args.port)).await {
         Ok(l) => l,
+        Err(e) if e.kind() == std::io::ErrorKind::AddrInUse && lan => {
+            let why = format!(
+                "Cổng {} đang bị {} chiếm. VAB không tự đổi cổng khi làm máy chủ: tắt chương trình đó, hoặc đổi cổng ở Thiết lập LAN.",
+                args.port,
+                port_owner::describe(args.port)
+            );
+            eprintln!(
+                "{why}\nChỉ phục vụ trên máy này; máy khác trong mạng chưa vào được. Sửa rồi chạy lại VAB."
+            );
+            tracing::error!("port {} in use, serving this machine only", args.port);
+            https_error = Some(why);
+            lan = false;
+            my_ip = None;
+            tls = None;
+            args.bind = IpAddr::from([127, 0, 0, 1]);
+            local_listener(args.bind).await?
+        }
         Err(e) if e.kind() == std::io::ErrorKind::AddrInUse && args.port == DEFAULT_PORT => {
             let msg = format!(
                 "Cảnh báo: cổng {DEFAULT_PORT} đang bận. VAB chuyển sang dùng cổng {FALLBACK_PORT}."
@@ -548,13 +575,7 @@ async fn main() -> Result<()> {
             eprintln!("{msg}");
             tracing::warn!("{msg}");
             port_warning = Some(msg);
-            tokio::net::TcpListener::bind((args.bind, FALLBACK_PORT))
-                .await
-                .with_context(|| {
-                    format!(
-                        "cổng {DEFAULT_PORT} đang bận và không mở được cổng dự phòng {FALLBACK_PORT}"
-                    )
-                })?
+            local_listener(args.bind).await?
         }
         Err(e) => return Err(e).context("không mở được cổng"),
     };
@@ -605,6 +626,7 @@ async fn main() -> Result<()> {
         fingerprint: tls.as_ref().map(|t| t.fingerprint.clone()),
         ca_download: ca_der.is_some(),
         https_error,
+        port_fixed: args.port_given,
         backup_dirs: args.backup_dirs.clone(),
     });
     let ctl_token = {

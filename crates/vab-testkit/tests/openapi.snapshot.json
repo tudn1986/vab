@@ -160,6 +160,27 @@
         ],
         "type": "object"
       },
+      "ActiveUserOut": {
+        "properties": {
+          "data": {
+            "type": "string"
+          },
+          "idle_minutes": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "data",
+          "idle_minutes"
+        ],
+        "type": "object"
+      },
       "AdjustInput": {
         "properties": {
           "cash_functional": {
@@ -12435,6 +12456,14 @@
           "status": {
             "type": "string"
           },
+          "stop_in_seconds": {
+            "format": "int64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "version": {
             "type": "string"
           }
@@ -23397,6 +23426,19 @@
         ],
         "type": "object"
       },
+      "ScheduleStopInput": {
+        "properties": {
+          "minutes": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "minutes"
+        ],
+        "type": "object"
+      },
       "SeenCell": {
         "properties": {
           "field": {
@@ -26588,6 +26630,28 @@
           "counted_qty",
           "diff_qty",
           "memo"
+        ],
+        "type": "object"
+      },
+      "StopPlanOut": {
+        "properties": {
+          "stop_in_seconds": {
+            "format": "int64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "users": {
+            "items": {
+              "$ref": "#/components/schemas/ActiveUserOut"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "users"
         ],
         "type": "object"
       },
@@ -52788,6 +52852,113 @@
         "summary": "Sao lưu và thoát",
         "x-permission": "data-admin",
         "x-request-body": "none"
+      }
+    },
+    "/api/v1/system/shutdown/plan": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopPlanOut"
+                }
+              }
+            },
+            "description": "Thành công"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Lỗi"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Ai đang mở VAB và lệnh dừng đã hẹn",
+        "x-permission": "data-admin"
+      }
+    },
+    "/api/v1/system/shutdown/schedule": {
+      "delete": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopPlanOut"
+                }
+              }
+            },
+            "description": "Thành công"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Lỗi"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Hủy lệnh dừng đã hẹn",
+        "x-permission": "data-admin"
+      },
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScheduleStopInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopPlanOut"
+                }
+              }
+            },
+            "description": "Thành công"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Lỗi"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Hẹn dừng máy chủ, báo trước cho các máy",
+        "x-permission": "data-admin"
       }
     },
     "/api/v1/system/verify": {

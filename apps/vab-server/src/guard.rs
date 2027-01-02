@@ -156,7 +156,7 @@ fn refusal(gate: &Gate, host: &str, local: bool, req: &Request) -> Option<Respon
         if writes && path.starts_with("/api/v1/start") {
             return Some(only_here("Việc này chỉ làm được trên chính máy chủ VAB."));
         }
-        if path == "/api/v1/system/shutdown" {
+        if path.starts_with("/api/v1/system/shutdown") {
             return Some(only_here(
                 "Máy khác trong mạng không tắt được máy chủ VAB. Đóng thẻ trình duyệt để thoát; dữ liệu nằm trên máy chủ.",
             ));

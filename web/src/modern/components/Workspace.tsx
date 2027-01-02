@@ -229,6 +229,7 @@ export function Workspace() {
             <UserMenu onStop={stop} />
           </div>
         </header>
+        {stop.banner}
         {remote && (
           <div className="newdata" role="status">
             Có số liệu mới từ máy khác lúc {new Date(remote.at).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}. Danh sách chứng từ đã tự cập nhật; sổ, báo cáo và các danh sách khác vẫn giữ số đang xem.

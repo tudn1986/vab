@@ -7,12 +7,15 @@ import { useApp } from "../store";
 import { Icon } from "./Icons";
 import { QuickFind } from "./QuickFind";
 import { VoucherSearch } from "./VoucherSearch";
-import { askConfirm } from "./Ask";
+import { askChoice, askConfirm } from "./Ask";
+import { STOP_PLAN, StopBanner } from "./StopBanner";
 import { BranchBar } from "../modules/Branches";
 import { AssistantPanel } from "./Assistant";
 import { topicForModule } from "../help/content";
 import { useSwitchSkin } from "../skinswitch";
 import { watchNames } from "../names";
+
+interface StopPlan { users: { name: string; data: string; idle_minutes: number }[] }
 
 export interface ModuleDef { id: string; label: string; icon: string; group?: string }
 
@@ -50,10 +53,7 @@ export function useShutdown() {
   const [onServer, setOnServer] = useState(false);
   const [stopped, setStopped] = useState<string | null>(null);
   useEffect(() => { api.peek<{ on_server?: boolean }>("/start/info").then((i) => setOnServer(i?.on_server === true), () => setOnServer(false)); }, []);
-  const quit = async () => {
-    const u = unsaved();
-    const ok = await askConfirm("Sao lưu và thoát VAB?", `${u ? `${u} Phần chưa cất sẽ mất. ` : ""}VAB sao lưu mọi dữ liệu đang mở rồi dừng chương trình. Muốn dùng lại thì mở lại VAB.`, { ok: "Thoát VAB", danger: !!u });
-    if (!ok) return;
+  const stopNow = async () => {
     try {
       const r = await api.post<{ backed_up: number; failed: string[] }>("/system/shutdown");
       setStopped(r.failed?.length ? `VAB đã dừng. Không sao lưu được: ${r.failed.join(", ")}.` : `VAB đã sao lưu ${r.backed_up} dữ liệu và dừng.`);
@@ -61,7 +61,30 @@ export function useShutdown() {
       void askConfirm("Không thoát được", errText(e), { ok: "Đóng" });
     }
   };
-  return { onServer, stopped, quit };
+  const quit = async () => {
+    const u = unsaved();
+    const lost = u ? `${u} Phần chưa cất sẽ mất. ` : "";
+    const plan = await api.peek<StopPlan>("/system/shutdown/plan").catch(() => null);
+    const info = await api.peek<{ lan?: boolean }>("/start/info").catch(() => null);
+    const others = info?.lan ? plan?.users ?? [] : [];
+    if (others.length) {
+      const who = others.map((p) => `${p.name} (${p.data})`).join("; ");
+      const choice = await askChoice(`Còn ${others.length} người đang mở VAB`, `${lost}Đang mở: ${who}. Báo trước thì mọi máy thấy đồng hồ đếm ngược 5 phút để cất phần đang nhập.`, { ok: "Báo trước 5 phút", alt: "Dừng ngay", danger: !!u });
+      if (choice === "alt") return stopNow();
+      if (choice !== "ok") return;
+      try {
+        await api.post("/system/shutdown/schedule", { minutes: 5 });
+        window.dispatchEvent(new Event(STOP_PLAN));
+      } catch (e) {
+        void askConfirm("Không hẹn dừng được", errText(e), { ok: "Đóng" });
+      }
+      return;
+    }
+    const ok = await askConfirm("Sao lưu và thoát VAB?", `${lost}VAB sao lưu mọi dữ liệu đang mở rồi dừng chương trình. Muốn dùng lại thì mở lại VAB.`, { ok: "Thoát VAB", danger: !!u });
+    if (ok) await stopNow();
+  };
+  const banner = <StopBanner onServer={onServer} onStopNow={() => void stopNow()} onStopped={() => setStopped("VAB đã sao lưu và dừng.")} />;
+  return { onServer, stopped, quit, banner };
 }
 export function Stopped({ text }: { text: string }) {
   return (
@@ -89,7 +112,7 @@ export function Shell({ module, onModule, children }: { module: string; onModule
   const { me, company } = useApp();
   const leave = useLeave();
   const switchSkin = useSwitchSkin();
-  const { onServer, stopped, quit } = useShutdown();
+  const { onServer, stopped, quit, banner } = useShutdown();
   const [narrow, setNarrow] = useState(false);
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState<string | null>(null);
@@ -172,7 +195,7 @@ export function Shell({ module, onModule, children }: { module: string; onModule
           );
         })}
       </nav>
-      <main className="main">{children}</main>
+      <main className="main">{banner}{children}</main>
       {ai && <AssistantPanel onClose={() => setAi(false)} context={{ module, hash: location.hash }} />}
       {search !== null && <VoucherSearch q0={search} modules={MODULES} onModule={onModule} onClose={() => setSearch(null)} />}
     </div>

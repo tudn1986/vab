@@ -66,12 +66,15 @@ pub(crate) fn date_q(q: &HashMap<String, String>, key: &str) -> Result<time::Dat
 pub struct HealthOut {
     pub status: String,
     pub version: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stop_in_seconds: Option<u64>,
 }
 
-pub(crate) async fn health() -> Json<HealthOut> {
+pub(crate) async fn health(State(st): State<Arc<AppState>>) -> Json<HealthOut> {
     Json(HealthOut {
         status: "ok".into(),
         version: env!("CARGO_PKG_VERSION").into(),
+        stop_in_seconds: st.stop_in_seconds(),
     })
 }
 
@@ -726,6 +729,74 @@ pub(crate) async fn shutdown(
         backed_up: results.len() - failed.len(),
         failed,
     }))
+}
+
+#[derive(Serialize, utoipa::ToSchema)]
+pub struct ActiveUserOut {
+    pub name: String,
+    pub data: String,
+    pub idle_minutes: u32,
+}
+
+#[derive(Serialize, utoipa::ToSchema)]
+pub struct StopPlanOut {
+    pub stop_in_seconds: Option<u64>,
+    pub users: Vec<ActiveUserOut>,
+}
+
+#[derive(Deserialize, utoipa::ToSchema)]
+pub struct ScheduleStopInput {
+    pub minutes: u8,
+}
+
+async fn plan_out(cx: &Ctx) -> Result<StopPlanOut, AppError> {
+    let names: HashMap<String, String> = read_registry(&cx.state.data_dir)
+        .into_iter()
+        .map(|e| (e.code, e.name))
+        .collect();
+    let mut users = Vec::new();
+    for (code, db) in cx.state.open_dbs().await {
+        let data = names.get(&code).cloned().unwrap_or_else(|| code.clone());
+        for u in db.active_users(15, &cx.token).await? {
+            users.push(ActiveUserOut {
+                name: u.name,
+                data: data.clone(),
+                idle_minutes: u.idle_minutes,
+            });
+        }
+    }
+    users.sort_by(|a, b| (&a.data, &a.name).cmp(&(&b.data, &b.name)));
+    Ok(StopPlanOut {
+        stop_in_seconds: cx.state.stop_in_seconds(),
+        users,
+    })
+}
+
+pub(crate) async fn stop_plan(
+    axum::Extension(cx): axum::Extension<Ctx>,
+) -> ApiResult<Json<StopPlanOut>> {
+    Ok(Json(plan_out(&cx).await?))
+}
+
+pub(crate) async fn schedule_stop(
+    axum::Extension(cx): axum::Extension<Ctx>,
+    ApiJson(b): ApiJson<ScheduleStopInput>,
+) -> ApiResult<Json<StopPlanOut>> {
+    if !(1..=30).contains(&b.minutes) {
+        return Err(AppError::bad_request("invalid_input", "Báo trước từ 1 đến 30 phút.").into());
+    }
+    cx.state
+        .schedule_stop(std::time::Duration::from_secs(u64::from(b.minutes) * 60));
+    tracing::info!("stop scheduled in {} minutes", b.minutes);
+    Ok(Json(plan_out(&cx).await?))
+}
+
+pub(crate) async fn cancel_stop(
+    axum::Extension(cx): axum::Extension<Ctx>,
+) -> ApiResult<Json<StopPlanOut>> {
+    cx.state.cancel_stop();
+    tracing::info!("scheduled stop cancelled");
+    Ok(Json(plan_out(&cx).await?))
 }
 
 pub(crate) trait Reviewed {

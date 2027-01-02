@@ -168,7 +168,7 @@ async fn lan_choice_is_saved_for_the_next_start() {
             "/api/v1/start/servers",
             Some(json!({"servers": [
                 {"url": "192.168.1.10", "name": "Máy kế toán trưởng"},
-                {"url": "http://192.168.1.10:8686/"}
+                {"url": "https://192.168.1.10:2945/"}
             ]})),
         )
         .await;
@@ -177,7 +177,7 @@ async fn lan_choice_is_saved_for_the_next_start() {
         1,
         "trùng địa chỉ thì giữ một: {v}"
     );
-    assert_eq!(v[0]["url"], "http://192.168.1.10:8686/");
+    assert_eq!(v[0]["url"], "https://192.168.1.10:2945/");
     let v = api.ok("GET", "/api/v1/start/servers", None).await;
     assert_eq!(v[0]["name"], "Máy kế toán trưởng");
 
@@ -228,4 +228,42 @@ async fn other_machines_in_the_lan_cannot_touch_the_server() {
         lan.ok("GET", "/api/v1/start/servers", None).await,
         json!([])
     );
+}
+
+#[tokio::test]
+async fn a_planned_stop_is_announced_and_can_be_cancelled() {
+    let (mut api, _) = own("start-stop-plan", false);
+    create(&api, "acme").await;
+    api.login(ADMIN, PASSWORD).await;
+    let first = api.token.clone();
+    api.login(ADMIN, PASSWORD).await;
+
+    let v = api.ok("GET", "/api/v1/system/shutdown/plan", None).await;
+    assert!(v["stop_in_seconds"].is_null(), "{v}");
+    assert_ne!(api.token, first);
+    assert_eq!(v["users"].as_array().unwrap().len(), 1, "{v}");
+    assert_eq!(v["users"][0]["data"], "Công ty acme", "{v}");
+
+    let (s, _) = api
+        .call(
+            "POST",
+            "/api/v1/system/shutdown/schedule",
+            Some(json!({"minutes": 0})),
+        )
+        .await;
+    assert_eq!(s, StatusCode::BAD_REQUEST);
+    api.ok(
+        "POST",
+        "/api/v1/system/shutdown/schedule",
+        Some(json!({"minutes": 5})),
+    )
+    .await;
+    let v = api.ok("GET", "/api/v1/health", None).await;
+    let left = v["stop_in_seconds"].as_u64().unwrap();
+    assert!((290..=300).contains(&left), "{v}");
+
+    api.ok("DELETE", "/api/v1/system/shutdown/schedule", None)
+        .await;
+    let v = api.ok("GET", "/api/v1/health", None).await;
+    assert!(v["stop_in_seconds"].is_null(), "{v}");
 }

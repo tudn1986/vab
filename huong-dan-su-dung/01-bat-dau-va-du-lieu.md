@@ -13,7 +13,7 @@ Khi mở VAB, màn hình đăng nhập hiện danh sách dữ liệu kế toán 
 | **Tạo dữ liệu kế toán mới** | Tạo một công ty mới. Xem mục 1.2. |
 | **Mở từ tệp sao lưu (.vab)** | Mở dữ liệu từ một tệp sao lưu. Xem mục 1.3. |
 | **Khôi phục bản sao lưu trên máy này** | Quay về một bản sao lưu đã có trên máy. Xem mục 1.3. |
-| **Kết nối máy chủ VAB khác** | Làm việc với dữ liệu trên một máy chủ VAB khác trong mạng nội bộ. Kết nối trong mạng nội bộ hiện không mã hóa; xem chương 11, mục 11.7. |
+| **Kết nối máy chủ VAB khác** | Làm việc với dữ liệu trên một máy chủ VAB khác trong mạng nội bộ. Nhập địa chỉ hoặc tên máy chủ; kết nối được mã hóa HTTPS, xem chương 11, mục 11.7. |
 | **Chia sẻ trong mạng LAN** | Cho phép máy khác trong mạng truy cập dữ liệu của máy này qua trình duyệt. |
 | **Dòng chân trang** ("Chỉ dùng trên máy này · VAB 0.3.0-alpha.3") | Chế độ chạy trên máy này và phiên bản phần mềm. |
 

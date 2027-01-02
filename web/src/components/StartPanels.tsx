@@ -112,12 +112,13 @@ export function ConnectServer({ onBack }: { onBack: () => void }) {
       {err && <div className="alert err" role="alert">{err}</div>}
       <form onSubmit={(e) => void check(e)}>
         <label htmlFor="serverAddr">Địa chỉ máy chủ</label>
-        <input id="serverAddr" value={addr} onChange={(e) => { setAddr(e.target.value); setFound(null); }} placeholder="ví dụ 192.168.1.10 hoặc 192.168.1.10:8686" autoComplete="off" />
+        <input id="serverAddr" value={addr} onChange={(e) => { setAddr(e.target.value); setFound(null); }} placeholder="ví dụ 192.168.1.10 hoặc ketoan-pc" autoComplete="off" />
         <button className="btn block" disabled={busy || !addr.trim()}>{busy ? "Đang kiểm tra…" : "Kiểm tra kết nối"}</button>
       </form>
       {found && (
         <div className="alert info" role="status">
           <p>Đã thấy máy chủ VAB {found.version} tại {found.url}</p>
+          {found.url.startsWith("http:") && <p>Kết nối này không mã hóa: mật khẩu và số liệu đi trong mạng ở dạng đọc được. Bật Mã hóa kết nối (HTTPS) trên máy chủ.</p>}
           {found.own_certificate && <p>Máy chủ dùng chứng chỉ HTTPS riêng của VAB. Trình duyệt sẽ cảnh báo cho tới khi máy này cài chứng chỉ gốc của máy chủ: tải ở {found.url.replace(/^https:/, "http:")}vab-ca.crt, so dấu vân tay với số hiện trên máy chủ rồi cài vào mục Trusted Root Certification Authorities.</p>}
           {!found.same_version && <p>Máy chủ khác phiên bản với chương trình trên máy này. Dữ liệu nằm trên máy chủ nên vẫn dùng được; nên cài cùng phiên bản để hướng dẫn và mẫu in giống nhau.</p>}
           <label htmlFor="serverName">Tên gợi nhớ (không bắt buộc)</label>

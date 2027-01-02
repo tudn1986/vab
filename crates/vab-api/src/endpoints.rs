@@ -425,6 +425,9 @@ api! {
     POST "/api/v1/setup/restore" => bkp::upload, Public, "Mở dữ liệu từ tệp sao lưu tải lên" body File res "UploadRestoreOut";
     POST "/api/v1/setup/restore/{id}" => bkp::choose, Public, "Trùng mã: giữ cả hai hoặc thay dữ liệu đang có" req "UploadChoiceInput" res "UploadRestoreOut";
     POST "/api/v1/system/shutdown" => c::shutdown, Admin, "Sao lưu và thoát" body Empty res "ShutdownOut";
+    GET "/api/v1/system/shutdown/plan" => c::stop_plan, Admin, "Ai đang mở VAB và lệnh dừng đã hẹn" res "StopPlanOut";
+    POST "/api/v1/system/shutdown/schedule" => c::schedule_stop, Admin, "Hẹn dừng máy chủ, báo trước cho các máy" req "ScheduleStopInput" res "StopPlanOut";
+    DELETE "/api/v1/system/shutdown/schedule" => c::cancel_stop, Admin, "Hủy lệnh dừng đã hẹn" res "StopPlanOut";
     GET "/api/v1/payroll/setting" => py::get_setting, Perm(F::Payroll, A::USE), "Cấu hình lương: vùng, tài khoản chi phí" res "PayrollSetting";
     PUT "/api/v1/payroll/setting" => py::put_setting, Perm(F::Payroll, A::EDIT), "Sửa cấu hình lương" req "PayrollSetting" res "PayrollSetting";
     GET "/api/v1/payroll/params" => py::params, Perm(F::Payroll, A::USE), "Các bộ tham số lương, bảo hiểm, thuế TNCN" res_list "ParamSetView";

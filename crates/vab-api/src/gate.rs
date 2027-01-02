@@ -383,6 +383,7 @@ mod tests {
             "/api/v1/system/backups/restore-copy",
             "/api/v1/system/restore",
             "/api/v1/system/shutdown",
+            "/api/v1/system/shutdown/schedule",
             "/api/v1/ai/settings/test",
             "/api/v1/ai/conversations",
             "/api/v1/ai/files",

@@ -11,6 +11,11 @@ use vab_app::{AppError, ErrorKind, auth};
 use vab_domain::UserId;
 use vab_domain::permission::Actor;
 
+pub struct ActiveUser {
+    pub name: String,
+    pub idle_minutes: u32,
+}
+
 fn bad_credentials() -> AppError {
     AppError::new(
         ErrorKind::Unauthorized,
@@ -238,6 +243,36 @@ impl Db {
             tx.commit().await?;
         }
         Ok(session)
+    }
+
+    pub async fn active_users(
+        &self,
+        minutes: i64,
+        except_token: &str,
+    ) -> Result<Vec<ActiveUser>, AppError> {
+        let mut r = self.read().await?;
+        let rows: Vec<(String, String, String)> = sqlx::query_as(
+            "SELECT u.display_name, u.username, MAX(s.last_used_at) FROM session s JOIN app_user u ON u.id = s.user_id \
+             WHERE u.active = 1 AND s.last_used_at >= ?1 AND s.token_hash <> ?2 GROUP BY u.id ORDER BY u.username",
+        )
+        .bind(t2s(now() - Duration::minutes(minutes)))
+        .bind(auth::token_hash(except_token))
+        .fetch_all(&mut *r)
+        .await
+        .map_err(db)?;
+        rows.into_iter()
+            .map(|(display, username, last)| {
+                let idle = (now() - s2t(&last)?).whole_minutes().max(0);
+                Ok(ActiveUser {
+                    name: if display.trim().is_empty() {
+                        username
+                    } else {
+                        display
+                    },
+                    idle_minutes: u32::try_from(idle).unwrap_or(u32::MAX),
+                })
+            })
+            .collect()
     }
 
     pub async fn logout(&self, token: &str) -> Result<(), AppError> {

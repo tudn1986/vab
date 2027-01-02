@@ -5,7 +5,7 @@ VAB @VERSION@ (bản thử nghiệm alpha) - HƯỚNG DẪN CHẠY
    Chương trình không ghi registry, không cần quyền quản trị.
 
 2. Lần chạy đầu: trình duyệt mặc định tự mở giao diện http://127.0.0.1:2945/ .
-   Cổng mặc định là 2945; nếu cổng 2945 đang bận, chương trình cảnh báo và tự chuyển sang cổng 8686.
+   Cổng mặc định là 2945; khi chỉ dùng trên một máy, nếu cổng 2945 đang bận thì chương trình cảnh báo và tự chuyển sang cổng 8686.
    Cổng đang sử dụng được ghi ngay trên màn hình đăng nhập. Giao diện mặc định là VAB Modern.
    Chọn "Tạo dữ liệu kế toán mới" và làm 3 bước: công ty, chế độ kế toán và tham số sổ,
    tài khoản quản trị (mật khẩu từ 8 ký tự).
@@ -22,6 +22,9 @@ VAB @VERSION@ (bản thử nghiệm alpha) - HƯỚNG DẪN CHẠY
    hoặc đóng cửa sổ đen (console), hoặc Ctrl+C, hoặc chạy "Dung-VAB.cmd" (VAB.exe --stop). Chương trình tự sao lưu mọi dữ liệu đang mở vào thư mục backups
    (giữ 10 bản mới nhất và mỗi ngày một bản trong 30 ngày).
    Đóng riêng tab trình duyệt KHÔNG dừng chương trình.
+   Trên máy chủ LAN đang có người dùng, "Thoát VAB" hiện danh sách người đang làm việc và cho chọn
+   "Báo trước 5 phút" (mọi máy thấy đồng hồ đếm ngược, hủy được) hoặc "Dừng ngay".
+   Đóng cửa sổ đen, Ctrl+C và Dung-VAB.cmd dừng ngay, không báo trước.
 
 5. Thư mục:
        data\      các tệp dữ liệu .vab (mỗi công ty một tệp) và registry.json
@@ -33,8 +36,10 @@ VAB @VERSION@ (bản thử nghiệm alpha) - HƯỚNG DẪN CHẠY
    - Trên máy chủ: màn hình đăng nhập > "Chia sẻ trong mạng LAN" > bật, giữ cổng 2945 (đổi được), giữ
      "Mã hóa kết nối (HTTPS)", Cất, rồi Thoát VAB và mở lại. Hoặc chạy: VAB.exe --lan
    - Máy khác: mở VAB > "Kết nối máy chủ VAB khác" > nhập địa chỉ hiện trên máy chủ, ví dụ
-     https://192.168.1.10:2945/ . Máy khác chỉ chọn dữ liệu và đăng nhập; không tạo dữ liệu mới,
+     192.168.1.10 hoặc tên máy chủ (gõ thiếu https:// và cổng thì VAB tự thử). Máy khác chỉ chọn dữ liệu và đăng nhập; không tạo dữ liệu mới,
      không mở bản sao lưu, không tắt được máy chủ.
+   - Máy chủ không tự đổi cổng: cổng đang bị chương trình khác chiếm thì VAB chỉ chạy trên máy chủ, báo
+     tên chương trình chiếm cổng ở màn hình đăng nhập. Tắt chương trình đó hoặc đổi cổng, rồi mở lại VAB.
    - HTTPS: VAB tự tạo chứng chỉ trong thư mục tls. Mỗi máy khác cài chứng chỉ gốc một lần để trình
      duyệt không cảnh báo: mở http://<IP máy chủ>:2945/vab-ca.crt , so "dấu vân tay" với số hiện trên
      máy chủ, bấm đúp tệp > Install Certificate > Local Machine > "Trusted Root Certification Authorities".

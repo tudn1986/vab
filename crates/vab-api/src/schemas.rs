@@ -14,6 +14,7 @@ use crate::handlers_core::{
     ActiveBody, ChangePw, DataFileOut, GrantOut, LoginBody, LoginOut, MeOut, RateBody, RoleBody,
     RuleBody, RulePackageOut, TempPasswordOut, UpdateUser,
 };
+use crate::handlers_core::{ActiveUserOut, ScheduleStopInput, StopPlanOut};
 use crate::handlers_core::{
     BackupOut, CreatedDataOut, CreatedIdOut, HealthOut, ShutdownOut, VerifyOut,
 };
@@ -267,6 +268,9 @@ struct ActionBody {
     Pl031a,
     Pl031aRow,
     HealthOut,
+    ActiveUserOut,
+    ScheduleStopInput,
+    StopPlanOut,
     StartInfoOut,
     LanInput,
     IconInput,
