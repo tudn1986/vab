@@ -1,0 +1,1 @@
+Thư mục này chứa các tệp dữ liệu kế toán (.vab) và registry.json. Đừng xóa. Sao lưu thường xuyên thư mục backups.

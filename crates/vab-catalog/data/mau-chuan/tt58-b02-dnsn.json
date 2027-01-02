@@ -1,0 +1,46 @@
+{
+  "goi": "TT58",
+  "bao_cao": "B02",
+  "mau": "B02-DNSN",
+  "van_ban": "Thông tư 58/2026/TT-BTC",
+  "phu_luc": "",
+  "trang": "",
+  "ngay_van_ban": "2026-05-25",
+  "ngay_hieu_luc": "2026-07-01",
+  "ngay_doi_chieu": "2026-12-30",
+  "ma_bam": "a43f87bf151bb479b7414f1066354963",
+  "ngoai_le": [],
+  "lech_da_biet": [],
+  "nguon": [
+    {
+      "don_vi": "ketoanthienung.org",
+      "dia_chi": "https://ketoanthienung.org/tin-tuc/cach-lap-bao-cao-tai-chinh-cho-doanh-nghiep-sieu-nho.htm",
+      "ngay_lay": "2026-12-30",
+      "loai": "ban_cong_khai",
+      "ma_bam_tep_goc": "",
+      "ghi_chu": "",
+      "chi_tieu": [
+        ["01", "Doanh thu và thu nhập thuần", ""],
+        ["02", "Các khoản chi phí", ""],
+        ["03", "Lợi nhuận kế toán trước thuế TNDN", "01 - 02"],
+        ["10", "Chi phí thuế TNDN", ""],
+        ["20", "Lợi nhuận sau thuế TNDN", "03 - 10"]
+      ]
+    },
+    {
+      "don_vi": "lawplayer.com",
+      "dia_chi": "https://lawplayer.com/vn/act/vn-congbao-469663",
+      "ngay_lay": "2026-12-30",
+      "loai": "ban_cong_khai",
+      "ma_bam_tep_goc": "",
+      "ghi_chu": "Trang đăng lại công báo; mã lấy ở phần hướng dẫn vì bảng của trang thiếu cột mã.",
+      "chi_tieu": [
+        ["01", "Doanh thu và thu nhập thuần", ""],
+        ["02", "Các khoản chi phí", ""],
+        ["03", "Lợi nhuận kế toán trước thuế TNDN", "01 - 02"],
+        ["10", "Chi phí thuế TNDN", ""],
+        ["20", "Lợi nhuận sau thuế TNDN", "03 - 10"]
+      ]
+    }
+  ]
+}

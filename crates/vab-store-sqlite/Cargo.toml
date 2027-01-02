@@ -1,0 +1,28 @@
+[package]
+name = "vab-store-sqlite"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "SQLite adapter: schema, one-writer transactions, and the use cases that run in them"
+
+[lints]
+workspace = true
+
+[dependencies]
+vab-domain.workspace = true
+vab-app.workspace = true
+vab-catalog.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+rust_decimal.workspace = true
+uuid.workspace = true
+thiserror.workspace = true
+hex.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time"] }

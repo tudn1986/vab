@@ -1,0 +1,688 @@
+{
+ "ten": "C",
+ "ky": {
+  "tu": "2026-01-01",
+  "den": "2026-02-28",
+  "thang": [
+   "2026-01",
+   "2026-02"
+  ]
+ },
+ "su_kien": [
+  {
+   "loai": "doi_tuong",
+   "ma": "NVT",
+   "kieu": "employee"
+  },
+  {
+   "loai": "doi_tuong",
+   "ma": "NH1",
+   "kieu": "supplier"
+  },
+  {
+   "loai": "so_du_dau",
+   "dong": [
+    {
+     "tk": "112",
+     "ben": "N",
+     "tien": 500000000
+    },
+    {
+     "tk": "4118",
+     "ben": "C",
+     "tien": 500000000
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-05",
+   "dong": [
+    {
+     "no": "211",
+     "co": "112",
+     "tien": 120000000
+    },
+    {
+     "no": "1332",
+     "co": "112",
+     "tien": 12000000
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-05",
+   "dong": [
+    {
+     "no": "242",
+     "co": "112",
+     "tien": 12000000
+    }
+   ]
+  },
+  {
+   "loai": "tai_san",
+   "ma": "M1",
+   "kieu": "fixed",
+   "nguyen_gia": 120000000,
+   "so_thang": 60,
+   "ngay_su_dung": "2026-01-05",
+   "tk_chi_phi": "6424",
+   "quy_tac": "next_month"
+  },
+  {
+   "loai": "tai_san",
+   "ma": "CC1",
+   "kieu": "prepaid",
+   "nguyen_gia": 12000000,
+   "so_thang": 12,
+   "ngay_su_dung": "2026-01-05",
+   "tk_chi_phi": "6423",
+   "quy_tac": "same_month"
+  },
+  {
+   "loai": "khau_hao",
+   "thang": "2026-01",
+   "co_so": true
+  },
+  {
+   "loai": "khau_hao",
+   "thang": "2026-02",
+   "co_so": true
+  },
+  {
+   "loai": "nhan_vien",
+   "ma": "NV1",
+   "luong": 30000000,
+   "luong_bao_hiem": 30000000,
+   "phu_thuoc": [],
+   "tk_chi_phi": "6421"
+  },
+  {
+   "loai": "bang_luong",
+   "thang": "2026-02"
+  },
+  {
+   "loai": "tra_luong",
+   "thang": "2026-02",
+   "ngay": "2026-02-28"
+  },
+  {
+   "loai": "khe_uoc",
+   "ma": "KU1",
+   "ben_cho_vay": "NH1",
+   "so_tien": 100000000,
+   "lai_suat": 10,
+   "ngay_vay": "2026-02-01",
+   "dao_han": "2026-12-31"
+  },
+  {
+   "loai": "giai_ngan",
+   "ngay": "2026-02-01",
+   "khe_uoc": "KU1",
+   "tien": 100000000
+  },
+  {
+   "loai": "tinh_lai",
+   "tu": "2026-02-01",
+   "den": "2026-02-28",
+   "khe_uoc": [
+    "KU1"
+   ]
+  },
+  {
+   "loai": "nhap_roi_huy",
+   "ngay": "2026-02-10",
+   "dong": [
+    {
+     "no": "6427",
+     "co": "112",
+     "tien": 7777777
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-02-10",
+   "dong": [
+    {
+     "no": "141",
+     "co": "112",
+     "tien": 5000000,
+     "dt_no": "NVT"
+    }
+   ]
+  },
+  {
+   "loai": "quyet_toan_tam_ung",
+   "ngay": "2026-02-20",
+   "nhan_vien": "NVT",
+   "dong": [
+    {
+     "no": "6427",
+     "co": "141",
+     "tien": 4000000
+    }
+   ],
+   "hoan_lai": 1000000
+  },
+  {
+   "loai": "ket_chuyen",
+   "tu": "2026-01-01",
+   "den": "2026-01-31",
+   "co_so": true
+  },
+  {
+   "loai": "ket_chuyen",
+   "tu": "2026-02-01",
+   "den": "2026-02-28",
+   "co_so": true
+  }
+ ],
+ "buoc": [
+  {
+   "m": "POST",
+   "p": "/api/v1/objects",
+   "b": {
+    "code": "NVT",
+    "name": "Đối tượng NVT",
+    "kind": "employee",
+    "tax_code": "0309876543"
+   },
+   "lay": {
+    "NVT": "id"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/objects",
+   "b": {
+    "code": "NH1",
+    "name": "Đối tượng NH1",
+    "kind": "supplier",
+    "tax_code": "0309876543"
+   },
+   "lay": {
+    "NH1": "id"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/opening",
+   "b": {
+    "lines": [
+     {
+      "account": "{{tk:112}}",
+      "side": "D",
+      "amount": 500000000
+     },
+     {
+      "account": "{{tk:4118}}",
+      "side": "C",
+      "amount": 500000000
+     }
+    ],
+    "replace": "all",
+    "reason": "đầu kỳ"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "BN",
+    "voucher_date": "2026-01-05",
+    "posting_date": "2026-01-05",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "211",
+      "credit_code": "112",
+      "amount": 120000000
+     },
+     {
+      "debit_code": "1332",
+      "credit_code": "112",
+      "amount": 12000000
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "BN",
+    "voucher_date": "2026-01-05",
+    "posting_date": "2026-01-05",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "242",
+      "credit_code": "112",
+      "amount": 12000000
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/assets",
+   "b": {
+    "code": "M1",
+    "name": "Tài sản M1",
+    "kind": "fixed",
+    "cost_account": "211",
+    "credit_account": "2141",
+    "expense_account": "6424",
+    "cost": 120000000,
+    "life_months": 60,
+    "in_service": "2026-01-05",
+    "start_rule": "next_month"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/assets",
+   "b": {
+    "code": "CC1",
+    "name": "Tài sản CC1",
+    "kind": "prepaid",
+    "cost_account": "",
+    "credit_account": "242",
+    "expense_account": "6423",
+    "cost": 12000000,
+    "life_months": 12,
+    "in_service": "2026-01-05",
+    "start_rule": "same_month"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/assets/runs",
+   "b": {
+    "month": "2026-01"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/assets/runs",
+   "b": {
+    "month": "2026-02"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/payroll/employees",
+   "b": {
+    "code": "NV1",
+    "name": "Nhân viên NV1",
+    "group": "admin",
+    "base_salary": 30000000,
+    "insurance_salary": 30000000,
+    "insured": true,
+    "unemployment": true,
+    "start_date": "2026-01-01",
+    "tax_code": "8000000001"
+   },
+   "lay": {
+    "NV1": "id"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/payroll/runs",
+   "b": {
+    "month": "2026-02",
+    "note": ""
+   },
+   "lay": {
+    "bl2026-02": "id"
+   },
+   "kiem": {
+    "loai": "bang_luong",
+    "thang": "2026-02"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/payroll/runs/{{id:bl2026-02}}/post",
+   "b": {}
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/payroll/runs/{{id:bl2026-02}}/pay",
+   "b": {
+    "date": "2026-02-28",
+    "account": "112"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/loan-contracts",
+   "b": {
+    "code": "KU1",
+    "name": "Vay KU1",
+    "lender_code": "NH1",
+    "amount": 100000000,
+    "rate": "10",
+    "start_date": "2026-02-01",
+    "maturity_date": "2026-12-31"
+   },
+   "lay": {
+    "KU1": "id"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/loan-contracts/{{id:KU1}}/vouchers",
+   "b": {
+    "kind": "draw",
+    "date": "2026-02-01",
+    "cash_account": "112",
+    "principal": 100000000
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/loan-interest",
+   "b": {
+    "from": "2026-02-01",
+    "to": "2026-02-28",
+    "contracts": [
+     {
+      "contract_id": "{{id:KU1}}"
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "BN",
+    "voucher_date": "2026-02-10",
+    "posting_date": "2026-02-10",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "6427",
+      "credit_code": "112",
+      "amount": 7777777
+     }
+    ]
+   },
+   "lay": {
+    "huy2": "voucher.id"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/{{id:huy2}}/actions/cancel",
+   "b": {
+    "reason": "nhập nhầm"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "BN",
+    "voucher_date": "2026-02-10",
+    "posting_date": "2026-02-10",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "141",
+      "credit_code": "112",
+      "amount": 5000000,
+      "debit_object": "{{id:NVT}}"
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/advances/settlements",
+   "b": {
+    "date": "2026-02-20",
+    "employee": "{{id:NVT}}",
+    "items": [],
+    "lines": [
+     {
+      "debit_account": "6427",
+      "amount": 4000000
+     }
+    ],
+    "difference": {
+     "method": "bank",
+     "account": "112"
+    }
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/closing",
+   "b": {
+    "from": "2026-01-01",
+    "to": "2026-01-31"
+   },
+   "kiem": {
+    "loai": "b02_truoc_ket_chuyen",
+    "tu": "2026-01-01",
+    "den": "2026-01-31"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/closing",
+   "b": {
+    "from": "2026-02-01",
+    "to": "2026-02-28"
+   },
+   "kiem": {
+    "loai": "b02_truoc_ket_chuyen",
+    "tu": "2026-02-01",
+    "den": "2026-02-28"
+   }
+  }
+ ],
+ "mong_doi": {
+  "so_du": {
+   "112": 425785000,
+   "1332": 12000000,
+   "211": 120000000,
+   "2141": -2000000,
+   "242": 10000000,
+   "3335": -635000,
+   "335": -767123,
+   "3382": -600000,
+   "3383": -7650000,
+   "3384": -1350000,
+   "3386": -600000,
+   "3411": -100000000,
+   "4118": -500000000,
+   "4212": 45817123
+  },
+  "B01": {
+   "111": 425785000,
+   "112": 0,
+   "110": 425785000,
+   "131": 0,
+   "132": 0,
+   "135": 0,
+   "137": 0,
+   "130": 0,
+   "141": 0,
+   "140": 0,
+   "161": 10000000,
+   "162": 12000000,
+   "163": 0,
+   "160": 22000000,
+   "100": 447785000,
+   "222": 120000000,
+   "223": -2000000,
+   "221": 118000000,
+   "220": 118000000,
+   "200": 118000000,
+   "280": 565785000,
+   "311": 0,
+   "312": 0,
+   "314": 635000,
+   "315": 0,
+   "316": 767123,
+   "320": 10200000,
+   "321": 100000000,
+   "310": 111602123,
+   "300": 111602123,
+   "411a": 0,
+   "411b": 0,
+   "411": 0,
+   "412": 0,
+   "413": 0,
+   "414": 500000000,
+   "420a": 0,
+   "420b": -45817123,
+   "420": -45817123,
+   "400": 454182877,
+   "440": 565785000
+  },
+  "B02": {
+   "01": 0,
+   "02": 0,
+   "10": 0,
+   "11": 0,
+   "20": 0,
+   "22": 0,
+   "23": 767123,
+   "24": 767123,
+   "25": 0,
+   "26": 45050000,
+   "30": -45817123,
+   "31": 0,
+   "32": 0,
+   "40": 0,
+   "50": -45817123,
+   "51": 0,
+   "60": -45817123
+  },
+  "B02_thang": {
+   "2026-01": {
+    "01": 0,
+    "02": 0,
+    "10": 0,
+    "11": 0,
+    "20": 0,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 1000000,
+    "30": -1000000,
+    "31": 0,
+    "32": 0,
+    "40": 0,
+    "50": -1000000,
+    "51": 0,
+    "60": -1000000
+   },
+   "2026-02": {
+    "01": 0,
+    "02": 0,
+    "10": 0,
+    "11": 0,
+    "20": 0,
+    "22": 0,
+    "23": 767123,
+    "24": 767123,
+    "25": 0,
+    "26": 44050000,
+    "30": -44817123,
+    "31": 0,
+    "32": 0,
+    "40": 0,
+    "50": -44817123,
+    "51": 0,
+    "60": -44817123
+   }
+  },
+  "B03": {
+   "01": 0,
+   "02": -12000000,
+   "03": -26215000,
+   "04": 0,
+   "05": 0,
+   "06": 1000000,
+   "07": -5000000,
+   "21": -132000000,
+   "23": 0,
+   "24": 0,
+   "27": 0,
+   "31": 0,
+   "33": 100000000,
+   "34": 0,
+   "20": -42215000,
+   "30": -132000000,
+   "40": 100000000,
+   "50": -74215000,
+   "60": 500000000,
+   "61": 0,
+   "70": 425785000
+  },
+  "01GTGT": {
+   "2026-01": {
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "29": 0,
+    "30": 0,
+    "31": 0,
+    "32": 0,
+    "33": 0,
+    "27": 0,
+    "28": 0,
+    "34": 0,
+    "35": 0,
+    "36": 0
+   },
+   "2026-02": {
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "29": 0,
+    "30": 0,
+    "31": 0,
+    "32": 0,
+    "33": 0,
+    "27": 0,
+    "28": 0,
+    "34": 0,
+    "35": 0,
+    "36": 0
+   }
+  },
+  "ton_kho": {},
+  "bang_luong": {
+   "2026-02": [
+    {
+     "ma": "NV1",
+     "luong": 30000000,
+     "bao_hiem": 3150000,
+     "thue": 635000,
+     "thuc_linh": 26215000
+    }
+   ]
+  },
+  "phu": {
+   "01GTGT 2026-01": {
+    "23_khong_kct": 0
+   },
+   "01GTGT 2026-02": {
+    "23_khong_kct": 0
+   }
+  }
+ }
+}

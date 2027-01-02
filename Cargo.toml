@@ -1,0 +1,64 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/vab-domain",
+  "crates/vab-catalog",
+  "crates/vab-app",
+  "crates/vab-store-sqlite",
+  "crates/vab-reports",
+  "crates/vab-api",
+  "crates/vab-assistant",
+  "crates/vab-testkit",
+  "apps/vab-server",
+  "apps/vab-cli",
+]
+
+[workspace.package]
+version = "0.4.1"
+edition = "2024"
+publish = false
+license = "AGPL-3.0-or-later"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "unwind"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace.dependencies]
+vab-domain = { path = "crates/vab-domain" }
+vab-catalog = { path = "crates/vab-catalog" }
+vab-app = { path = "crates/vab-app" }
+vab-store-sqlite = { path = "crates/vab-store-sqlite" }
+vab-reports = { path = "crates/vab-reports" }
+vab-api = { path = "crates/vab-api" }
+vab-assistant = { path = "crates/vab-assistant" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.157"
+calamine = { version = "0.39.0", default-features = false }
+zip = { version = "9.8.2", default-features = false, features = ["deflate"] }
+thiserror = "2"
+anyhow = "1"
+uuid = { version = "1", features = ["v7", "serde"] }
+time = { version = "0.3", features = ["serde", "serde-well-known", "formatting", "parsing", "macros"] }
+rust_decimal = { version = "1", features = ["serde-str"] }
+bitflags = "2"
+sha2 = "0.10"
+hex = "0.4"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "signal", "fs"] }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite"] }
+axum = "0.8"
+tower-http = { version = "0.6", features = ["trace", "limit", "timeout", "compression-gzip", "set-header"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+argon2 = { version = "0.5", features = ["std"] }
+getrandom = "0.3"
+proptest = "1"
+utoipa = { version = "5", features = ["uuid"] }

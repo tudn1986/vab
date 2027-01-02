@@ -1,0 +1,653 @@
+{
+ "ten": "A",
+ "ky": {
+  "tu": "2026-01-01",
+  "den": "2026-01-31",
+  "thang": [
+   "2026-01"
+  ]
+ },
+ "su_kien": [
+  {
+   "loai": "doi_tuong",
+   "ma": "KH-001",
+   "kieu": "customer"
+  },
+  {
+   "loai": "doi_tuong",
+   "ma": "NCC-001",
+   "kieu": "supplier"
+  },
+  {
+   "loai": "so_du_dau",
+   "dong": [
+    {
+     "tk": "111",
+     "ben": "N",
+     "tien": 50000000
+    },
+    {
+     "tk": "112",
+     "ben": "N",
+     "tien": 450000000
+    },
+    {
+     "tk": "131",
+     "ben": "N",
+     "tien": 120000000,
+     "doi_tuong": "KH-001"
+    },
+    {
+     "tk": "156",
+     "ben": "N",
+     "tien": 200000000
+    },
+    {
+     "tk": "331",
+     "ben": "C",
+     "tien": 80000000,
+     "doi_tuong": "NCC-001"
+    },
+    {
+     "tk": "41111",
+     "ben": "C",
+     "tien": 600000000
+    },
+    {
+     "tk": "4211",
+     "ben": "C",
+     "tien": 140000000
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-05",
+   "dong": [
+    {
+     "no": "156",
+     "co": "331",
+     "tien": 100000000,
+     "dt_co": "NCC-001"
+    },
+    {
+     "no": "1331",
+     "co": "331",
+     "tien": 10000000,
+     "dt_co": "NCC-001"
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-08",
+   "dong": [
+    {
+     "no": "331",
+     "co": "112",
+     "tien": 80000000,
+     "dt_no": "NCC-001"
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-10",
+   "dong": [
+    {
+     "no": "131",
+     "co": "511",
+     "tien": 150000000,
+     "dt_no": "KH-001"
+    },
+    {
+     "no": "131",
+     "co": "33311",
+     "tien": 15000000,
+     "dt_no": "KH-001"
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-10",
+   "dong": [
+    {
+     "no": "632",
+     "co": "156",
+     "tien": 90000000
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-15",
+   "dong": [
+    {
+     "no": "112",
+     "co": "131",
+     "tien": 100000000,
+     "dt_co": "KH-001"
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-20",
+   "dong": [
+    {
+     "no": "6421",
+     "co": "112",
+     "tien": 20000000
+    },
+    {
+     "no": "1331",
+     "co": "112",
+     "tien": 2000000
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-25",
+   "dong": [
+    {
+     "no": "6411",
+     "co": "111",
+     "tien": 5000000
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-31",
+   "dong": [
+    {
+     "no": "33311",
+     "co": "1331",
+     "tien": 12000000
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-31",
+   "dong": [
+    {
+     "no": "511",
+     "co": "911",
+     "tien": 150000000
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-31",
+   "dong": [
+    {
+     "no": "911",
+     "co": "632",
+     "tien": 90000000
+    },
+    {
+     "no": "911",
+     "co": "6411",
+     "tien": 5000000
+    },
+    {
+     "no": "911",
+     "co": "6421",
+     "tien": 20000000
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-31",
+   "dong": [
+    {
+     "no": "911",
+     "co": "4212",
+     "tien": 35000000
+    }
+   ]
+  }
+ ],
+ "buoc": [
+  {
+   "m": "POST",
+   "p": "/api/v1/objects",
+   "b": {
+    "code": "KH-001",
+    "name": "Đối tượng KH-001",
+    "kind": "customer",
+    "tax_code": "0309876543"
+   },
+   "lay": {
+    "KH-001": "id"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/objects",
+   "b": {
+    "code": "NCC-001",
+    "name": "Đối tượng NCC-001",
+    "kind": "supplier",
+    "tax_code": "0309876543"
+   },
+   "lay": {
+    "NCC-001": "id"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/opening",
+   "b": {
+    "lines": [
+     {
+      "account": "{{tk:111}}",
+      "side": "D",
+      "amount": 50000000
+     },
+     {
+      "account": "{{tk:112}}",
+      "side": "D",
+      "amount": 450000000
+     },
+     {
+      "account": "{{tk:131}}",
+      "side": "D",
+      "amount": 120000000,
+      "object_id": "{{id:KH-001}}"
+     },
+     {
+      "account": "{{tk:156}}",
+      "side": "D",
+      "amount": 200000000
+     },
+     {
+      "account": "{{tk:331}}",
+      "side": "C",
+      "amount": 80000000,
+      "object_id": "{{id:NCC-001}}"
+     },
+     {
+      "account": "{{tk:41111}}",
+      "side": "C",
+      "amount": 600000000
+     },
+     {
+      "account": "{{tk:4211}}",
+      "side": "C",
+      "amount": 140000000
+     }
+    ],
+    "replace": "all",
+    "reason": "đầu kỳ"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "PKT",
+    "voucher_date": "2026-01-05",
+    "posting_date": "2026-01-05",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "156",
+      "credit_code": "331",
+      "amount": 100000000,
+      "credit_object": "{{id:NCC-001}}"
+     },
+     {
+      "debit_code": "1331",
+      "credit_code": "331",
+      "amount": 10000000,
+      "credit_object": "{{id:NCC-001}}"
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "BN",
+    "voucher_date": "2026-01-08",
+    "posting_date": "2026-01-08",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "331",
+      "credit_code": "112",
+      "amount": 80000000,
+      "debit_object": "{{id:NCC-001}}"
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "PKT",
+    "voucher_date": "2026-01-10",
+    "posting_date": "2026-01-10",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "131",
+      "credit_code": "511",
+      "amount": 150000000,
+      "debit_object": "{{id:KH-001}}"
+     },
+     {
+      "debit_code": "131",
+      "credit_code": "33311",
+      "amount": 15000000,
+      "debit_object": "{{id:KH-001}}"
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "PKT",
+    "voucher_date": "2026-01-10",
+    "posting_date": "2026-01-10",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "632",
+      "credit_code": "156",
+      "amount": 90000000
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "BC",
+    "voucher_date": "2026-01-15",
+    "posting_date": "2026-01-15",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "112",
+      "credit_code": "131",
+      "amount": 100000000,
+      "credit_object": "{{id:KH-001}}"
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "BN",
+    "voucher_date": "2026-01-20",
+    "posting_date": "2026-01-20",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "6421",
+      "credit_code": "112",
+      "amount": 20000000
+     },
+     {
+      "debit_code": "1331",
+      "credit_code": "112",
+      "amount": 2000000
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "PC",
+    "voucher_date": "2026-01-25",
+    "posting_date": "2026-01-25",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "6411",
+      "credit_code": "111",
+      "amount": 5000000
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "PKT",
+    "voucher_date": "2026-01-31",
+    "posting_date": "2026-01-31",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "33311",
+      "credit_code": "1331",
+      "amount": 12000000
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "PKT",
+    "voucher_date": "2026-01-31",
+    "posting_date": "2026-01-31",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "511",
+      "credit_code": "911",
+      "amount": 150000000
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "PKT",
+    "voucher_date": "2026-01-31",
+    "posting_date": "2026-01-31",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "911",
+      "credit_code": "632",
+      "amount": 90000000
+     },
+     {
+      "debit_code": "911",
+      "credit_code": "6411",
+      "amount": 5000000
+     },
+     {
+      "debit_code": "911",
+      "credit_code": "6421",
+      "amount": 20000000
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "PKT",
+    "voucher_date": "2026-01-31",
+    "posting_date": "2026-01-31",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "911",
+      "credit_code": "4212",
+      "amount": 35000000
+     }
+    ]
+   }
+  }
+ ],
+ "mong_doi": {
+  "so_du": {
+   "111": 45000000,
+   "112": 448000000,
+   "131": 185000000,
+   "156": 210000000,
+   "331": -110000000,
+   "33311": -3000000,
+   "41111": -600000000,
+   "4211": -140000000,
+   "4212": -35000000
+  },
+  "B01": {
+   "111": 493000000,
+   "112": 0,
+   "110": 493000000,
+   "131": 185000000,
+   "132": 0,
+   "135": 0,
+   "137": 0,
+   "130": 185000000,
+   "141": 210000000,
+   "140": 210000000,
+   "161": 0,
+   "162": 0,
+   "163": 0,
+   "160": 0,
+   "100": 888000000,
+   "222": 0,
+   "223": 0,
+   "221": 0,
+   "220": 0,
+   "200": 0,
+   "280": 888000000,
+   "311": 110000000,
+   "312": 0,
+   "314": 3000000,
+   "315": 0,
+   "316": 0,
+   "320": 0,
+   "321": 0,
+   "310": 113000000,
+   "300": 113000000,
+   "411a": 600000000,
+   "411b": 0,
+   "411": 600000000,
+   "412": 0,
+   "413": 0,
+   "414": 0,
+   "420a": 140000000,
+   "420b": 35000000,
+   "420": 175000000,
+   "400": 775000000,
+   "440": 888000000
+  },
+  "B02": {
+   "01": 150000000,
+   "02": 0,
+   "10": 150000000,
+   "11": 90000000,
+   "20": 60000000,
+   "22": 0,
+   "23": 0,
+   "24": 0,
+   "25": 5000000,
+   "26": 20000000,
+   "30": 35000000,
+   "31": 0,
+   "32": 0,
+   "40": 0,
+   "50": 35000000,
+   "51": 0,
+   "60": 35000000
+  },
+  "B02_thang": {
+   "2026-01": {
+    "01": 150000000,
+    "02": 0,
+    "10": 150000000,
+    "11": 90000000,
+    "20": 60000000,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "25": 5000000,
+    "26": 20000000,
+    "30": 35000000,
+    "31": 0,
+    "32": 0,
+    "40": 0,
+    "50": 35000000,
+    "51": 0,
+    "60": 35000000
+   }
+  },
+  "B03": {
+   "01": 100000000,
+   "02": -107000000,
+   "03": 0,
+   "04": 0,
+   "05": 0,
+   "06": 0,
+   "07": 0,
+   "21": 0,
+   "23": 0,
+   "24": 0,
+   "27": 0,
+   "31": 0,
+   "33": 0,
+   "34": 0,
+   "20": -7000000,
+   "30": 0,
+   "40": 0,
+   "50": -7000000,
+   "60": 500000000,
+   "61": 0,
+   "70": 493000000
+  },
+  "01GTGT": {
+   "2026-01": {
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "29": 0,
+    "30": 0,
+    "31": 0,
+    "32": 0,
+    "33": 0,
+    "27": 0,
+    "28": 0,
+    "34": 0,
+    "35": 0,
+    "36": 0
+   }
+  },
+  "ton_kho": {},
+  "bang_luong": {},
+  "phu": {
+   "01GTGT 2026-01": {
+    "23_khong_kct": 0
+   }
+  }
+ }
+}

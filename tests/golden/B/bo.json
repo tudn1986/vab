@@ -1,0 +1,659 @@
+{
+ "ten": "B",
+ "ky": {
+  "tu": "2026-01-01",
+  "den": "2026-01-31",
+  "thang": [
+   "2026-01"
+  ]
+ },
+ "su_kien": [
+  {
+   "loai": "doi_tuong",
+   "ma": "KH1",
+   "kieu": "customer"
+  },
+  {
+   "loai": "doi_tuong",
+   "ma": "NCC1",
+   "kieu": "supplier"
+  },
+  {
+   "loai": "doi_tuong",
+   "ma": "NCC2",
+   "kieu": "supplier"
+  },
+  {
+   "loai": "kho",
+   "ma": "K1"
+  },
+  {
+   "loai": "mat_hang",
+   "ma": "H1",
+   "tk_kho": "156",
+   "tk_gia_von": "632"
+  },
+  {
+   "loai": "so_du_dau",
+   "dong": [
+    {
+     "tk": "111",
+     "ben": "N",
+     "tien": 200000000
+    },
+    {
+     "tk": "112",
+     "ben": "N",
+     "tien": 800000000
+    },
+    {
+     "tk": "4118",
+     "ben": "C",
+     "tien": 1000000000
+    }
+   ]
+  },
+  {
+   "loai": "ty_gia",
+   "ngay": "2026-01-22",
+   "ngoai_te": "USD",
+   "ty_gia": 25000
+  },
+  {
+   "loai": "ty_gia",
+   "ngay": "2026-01-31",
+   "ngoai_te": "USD",
+   "ty_gia": 25400
+  },
+  {
+   "loai": "mua_hang",
+   "ngay": "2026-01-05",
+   "doi_tuong": "NCC1",
+   "thanh_toan": "credit",
+   "dong": [
+    {
+     "tien": 10000000,
+     "thue": "10",
+     "mat_hang": "H1",
+     "sl": 100
+    }
+   ]
+  },
+  {
+   "loai": "mua_hang",
+   "ngay": "2026-01-08",
+   "doi_tuong": "NCC1",
+   "thanh_toan": "credit",
+   "dong": [
+    {
+     "tien": 13000000,
+     "thue": "10",
+     "mat_hang": "H1",
+     "sl": 100
+    }
+   ]
+  },
+  {
+   "loai": "ban_hang",
+   "ma": "ban1",
+   "ngay": "2026-01-10",
+   "doi_tuong": "KH1",
+   "thanh_toan": "credit",
+   "dong": [
+    {
+     "tien": 24000000,
+     "thue": "10",
+     "mat_hang": "H1",
+     "sl": 120
+    }
+   ]
+  },
+  {
+   "loai": "tra_lai_ban",
+   "ngay": "2026-01-12",
+   "goc": "ban1",
+   "doi_tuong": "KH1",
+   "thanh_toan": "credit",
+   "dong": [
+    {
+     "tien": 2000000,
+     "thue": "10",
+     "mat_hang": "H1",
+     "sl": 10,
+     "gia_von": 1150000
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-15",
+   "dong": [
+    {
+     "no": "112",
+     "co": "131",
+     "tien": 20000000,
+     "dt_co": "KH1"
+    }
+   ]
+  },
+  {
+   "loai": "but_toan",
+   "ngay": "2026-01-18",
+   "dong": [
+    {
+     "no": "331",
+     "co": "112",
+     "tien": 15000000,
+     "dt_no": "NCC1"
+    }
+   ]
+  },
+  {
+   "loai": "mua_dich_vu",
+   "ngay": "2026-01-20",
+   "doi_tuong": "NCC2",
+   "thanh_toan": "cash",
+   "dong": [
+    {
+     "tien": 5000000,
+     "thue": "10",
+     "tk": "6427"
+    }
+   ]
+  },
+  {
+   "loai": "thu_ngoai_te",
+   "ngay": "2026-01-22",
+   "no": "112",
+   "co": "711",
+   "ngoai_te": "USD",
+   "nguyen_te": 100000,
+   "ty_gia": 25000
+  },
+  {
+   "loai": "tinh_gia",
+   "den": "2026-01-31"
+  },
+  {
+   "loai": "danh_gia_lai",
+   "ngay": "2026-01-31",
+   "ty_gia": 25400
+  },
+  {
+   "loai": "khau_tru_thue",
+   "tu": "2026-01-01",
+   "den": "2026-01-31",
+   "so_tien": 2200000
+  },
+  {
+   "loai": "ket_chuyen",
+   "tu": "2026-01-01",
+   "den": "2026-01-31",
+   "co_so": true
+  }
+ ],
+ "buoc": [
+  {
+   "m": "POST",
+   "p": "/api/v1/objects",
+   "b": {
+    "code": "KH1",
+    "name": "Đối tượng KH1",
+    "kind": "customer",
+    "tax_code": "0309876543"
+   },
+   "lay": {
+    "KH1": "id"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/objects",
+   "b": {
+    "code": "NCC1",
+    "name": "Đối tượng NCC1",
+    "kind": "supplier",
+    "tax_code": "0309876543"
+   },
+   "lay": {
+    "NCC1": "id"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/objects",
+   "b": {
+    "code": "NCC2",
+    "name": "Đối tượng NCC2",
+    "kind": "supplier",
+    "tax_code": "0309876543"
+   },
+   "lay": {
+    "NCC2": "id"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/stock/warehouses",
+   "b": {
+    "code": "K1",
+    "name": "Kho K1"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/stock/items",
+   "b": {
+    "code": "H1",
+    "name": "Hàng H1",
+    "unit": "cái",
+    "method": "moving_average",
+    "inventory_account": "156",
+    "cogs_account": "632"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/opening",
+   "b": {
+    "lines": [
+     {
+      "account": "{{tk:111}}",
+      "side": "D",
+      "amount": 200000000
+     },
+     {
+      "account": "{{tk:112}}",
+      "side": "D",
+      "amount": 800000000
+     },
+     {
+      "account": "{{tk:4118}}",
+      "side": "C",
+      "amount": 1000000000
+     }
+    ],
+    "replace": "all",
+    "reason": "đầu kỳ"
+   }
+  },
+  {
+   "m": "PUT",
+   "p": "/api/v1/exchange-rates",
+   "b": {
+    "currency": "USD",
+    "date": "2026-01-22",
+    "rate": "25000"
+   }
+  },
+  {
+   "m": "PUT",
+   "p": "/api/v1/exchange-rates",
+   "b": {
+    "currency": "USD",
+    "date": "2026-01-31",
+    "rate": "25400"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/trade/purchases",
+   "b": {
+    "date": "2026-01-05",
+    "partner": "NCC1",
+    "settlement": "credit",
+    "invoice": {
+     "form_no": "1",
+     "series": "C26TAA",
+     "number": "1",
+     "date": "2026-01-05"
+    },
+    "lines": [
+     {
+      "amount": 10000000,
+      "vat_code": "10",
+      "item": "H1",
+      "warehouse": "K1",
+      "qty": "100"
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/trade/purchases",
+   "b": {
+    "date": "2026-01-08",
+    "partner": "NCC1",
+    "settlement": "credit",
+    "invoice": {
+     "form_no": "1",
+     "series": "C26TAA",
+     "number": "2",
+     "date": "2026-01-08"
+    },
+    "lines": [
+     {
+      "amount": 13000000,
+      "vat_code": "10",
+      "item": "H1",
+      "warehouse": "K1",
+      "qty": "100"
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/trade/sales",
+   "b": {
+    "date": "2026-01-10",
+    "partner": "KH1",
+    "settlement": "credit",
+    "invoice": {
+     "form_no": "1",
+     "series": "C26TBB",
+     "number": "1",
+     "date": "2026-01-10"
+    },
+    "lines": [
+     {
+      "amount": 24000000,
+      "vat_code": "10",
+      "item": "H1",
+      "warehouse": "K1",
+      "qty": "120"
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/trade/adjustments",
+   "b": {
+    "date": "2026-01-12",
+    "kind": "sale_return",
+    "partner": "KH1",
+    "settlement": "credit",
+    "memo": "",
+    "original_invoice": {
+     "form_no": "1",
+     "series": "C26TBB",
+     "number": "1",
+     "date": "2026-01-10"
+    },
+    "lines": [
+     {
+      "description": "Hàng bán trả lại",
+      "amount": 2000000,
+      "vat_code": "10",
+      "item": "H1",
+      "warehouse": "K1",
+      "qty": "10",
+      "cost": 1150000
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "BC",
+    "voucher_date": "2026-01-15",
+    "posting_date": "2026-01-15",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "112",
+      "credit_code": "131",
+      "amount": 20000000,
+      "credit_object": "{{id:KH1}}"
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "BN",
+    "voucher_date": "2026-01-18",
+    "posting_date": "2026-01-18",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "331",
+      "credit_code": "112",
+      "amount": 15000000,
+      "debit_object": "{{id:NCC1}}"
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/trade/purchases",
+   "b": {
+    "date": "2026-01-20",
+    "partner": "NCC2",
+    "settlement": "cash",
+    "invoice": {
+     "form_no": "1",
+     "series": "C26TAA",
+     "number": "3",
+     "date": "2026-01-20"
+    },
+    "lines": [
+     {
+      "amount": 5000000,
+      "vat_code": "10",
+      "description": "Dịch vụ",
+      "account": "6427"
+     }
+    ]
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vouchers/save-and-post",
+   "b": {
+    "voucher_type": "BC",
+    "voucher_date": "2026-01-22",
+    "posting_date": "2026-01-22",
+    "memo": "bộ số liệu",
+    "lines": [
+     {
+      "debit_code": "112",
+      "credit_code": "711",
+      "original": 100000
+     }
+    ],
+    "currency": "USD"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/stock/costing",
+   "b": {
+    "to": "2026-01-31"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/closing/fx-revaluation",
+   "b": {
+    "date": "2026-01-31"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/vat/offset",
+   "b": {
+    "from": "2026-01-01",
+    "to": "2026-01-31"
+   }
+  },
+  {
+   "m": "POST",
+   "p": "/api/v1/closing",
+   "b": {
+    "from": "2026-01-01",
+    "to": "2026-01-31"
+   },
+   "kiem": {
+    "loai": "b02_truoc_ket_chuyen",
+    "tu": "2026-01-01",
+    "den": "2026-01-31"
+   }
+  }
+ ],
+ "mong_doi": {
+  "so_du": {
+   "111": 194500000,
+   "112": 830400000,
+   "131": 4200000,
+   "1331": 600000,
+   "156": 10350000,
+   "331": -10300000,
+   "4118": -1000000000,
+   "4212": -29750000
+  },
+  "B01": {
+   "111": 1024900000,
+   "112": 0,
+   "110": 1024900000,
+   "131": 4200000,
+   "132": 0,
+   "135": 0,
+   "137": 0,
+   "130": 4200000,
+   "141": 10350000,
+   "140": 10350000,
+   "161": 0,
+   "162": 600000,
+   "163": 0,
+   "160": 600000,
+   "100": 1040050000,
+   "222": 0,
+   "223": 0,
+   "221": 0,
+   "220": 0,
+   "200": 0,
+   "280": 1040050000,
+   "311": 10300000,
+   "312": 0,
+   "314": 0,
+   "315": 0,
+   "316": 0,
+   "320": 0,
+   "321": 0,
+   "310": 10300000,
+   "300": 10300000,
+   "411a": 0,
+   "411b": 0,
+   "411": 0,
+   "412": 0,
+   "413": 0,
+   "414": 1000000000,
+   "420a": 0,
+   "420b": 29750000,
+   "420": 29750000,
+   "400": 1029750000,
+   "440": 1040050000
+  },
+  "B02": {
+   "01": 24000000,
+   "02": 2000000,
+   "10": 22000000,
+   "11": 12650000,
+   "20": 9350000,
+   "22": 400000,
+   "23": 0,
+   "24": 0,
+   "25": 0,
+   "26": 5000000,
+   "30": 4750000,
+   "31": 25000000,
+   "32": 0,
+   "40": 25000000,
+   "50": 29750000,
+   "51": 0,
+   "60": 29750000
+  },
+  "B02_thang": {
+   "2026-01": {
+    "01": 24000000,
+    "02": 2000000,
+    "10": 22000000,
+    "11": 12650000,
+    "20": 9350000,
+    "22": 400000,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 5000000,
+    "30": 4750000,
+    "31": 25000000,
+    "32": 0,
+    "40": 25000000,
+    "50": 29750000,
+    "51": 0,
+    "60": 29750000
+   }
+  },
+  "B03": {
+   "01": 20000000,
+   "02": -20500000,
+   "03": 0,
+   "04": 0,
+   "05": 0,
+   "06": 25000000,
+   "07": 0,
+   "21": 0,
+   "23": 0,
+   "24": 0,
+   "27": 0,
+   "31": 0,
+   "33": 0,
+   "34": 0,
+   "20": 24500000,
+   "30": 0,
+   "40": 0,
+   "50": 24500000,
+   "60": 1000000000,
+   "61": 400000,
+   "70": 1024900000
+  },
+  "01GTGT": {
+   "2026-01": {
+    "23": 28000000,
+    "24": 2800000,
+    "25": 2800000,
+    "26": 0,
+    "29": 0,
+    "30": 0,
+    "31": 0,
+    "32": 22000000,
+    "33": 2200000,
+    "27": 22000000,
+    "28": 2200000,
+    "34": 22000000,
+    "35": 2200000,
+    "36": -600000
+   }
+  },
+  "ton_kho": {
+   "H1": {
+    "sl": 90,
+    "tien": 10350000
+   }
+  },
+  "bang_luong": {},
+  "phu": {
+   "01GTGT 2026-01": {
+    "23_khong_kct": 28000000
+   }
+  }
+ }
+}

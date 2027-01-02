@@ -1,0 +1,11 @@
+services:
+  vab:
+    ports: !override
+      - "0.0.0.0:${VAB_LAN_PORT:-8081}:8080"
+    command:
+      - "--lan"
+      - "--https"
+      - "--allow-host"
+      - "${VAB_LAN_HOST:?đặt VAB_LAN_HOST là IP hoặc tên máy chủ người dùng gõ}:${VAB_LAN_PORT:-8081}"
+      - "--allow-host"
+      - "localhost:${VAB_LAN_PORT:-8081}"

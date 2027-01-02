@@ -1,0 +1,13 @@
+item,value_vnd,how
+Doanh thu 511,150000000,Co 511 phat sinh tru cac but toan ket chuyen
+Gia von 632,90000000,Nợ 632
+Chi phi ban hang 641,5000000,Nợ 641
+Chi phi quan ly 642,20000000,Nợ 642
+Loi nhuan truoc thue,35000000,511 - 632 - 641 - 642
+GTGT dau ra,15000000,Co 3331 phat sinh
+GTGT dau vao,12000000,Nợ 133 phat sinh
+GTGT phai nop,3000000,dau ra - so khau tru
+GTGT con duoc khau tru ky sau,0,dau vao - so khau tru
+Tong tai san,888000000,111+112+131+133+156 cuoi ky
+No phai tra,113000000,331+3331 cuoi ky
+Von chu so huu,775000000,411+421 cuoi ky

@@ -1,0 +1,20 @@
+import "./styles/tokens.css";
+import "./styles/modern.css";
+import { lockOf, lockView } from "./access";
+import { Act } from "./components/Act";
+import { Dashboard } from "./components/Dashboard";
+import { Form, leaveForm } from "./components/FormShell";
+import { GridTools, Grip } from "./components/GridTools";
+import { List, PlainList } from "./components/List";
+import { Menu } from "./components/Menu";
+import { Denied, Page, PageHead, PlaceTabs } from "./components/Page";
+import { RangePick } from "./components/Range";
+import { Report, ReportMeta, ReportTitle } from "./components/Report";
+import { ReportHome } from "./components/ReportHome";
+import { Workspace } from "./components/Workspace";
+import * as grid from "../gridPrefs";
+import type { ModernModule } from "./types";
+
+const M: ModernModule = { Form, leaveForm, Act, GridTools, Grip, grid, Menu, PlaceTabs, Workspace, Page, List, PlainList, Range: RangePick, Report, ReportTitle, ReportMeta, Dashboard, ReportHome, PageHead, Denied, lockOf, lockView };
+export default M;
+export type { ModernModule };

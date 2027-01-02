@@ -1,0 +1,23 @@
+services:
+  vab:
+    ports: !reset []
+    command: ["--allow-host", "${VAB_DOMAIN:-localhost}"]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      vab:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      VAB_DOMAIN: ${VAB_DOMAIN:-localhost}
+      VAB_TLS: ${VAB_TLS:-internal}
+    volumes:
+      - ./deploy/docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  caddy-data:
+  caddy-config:

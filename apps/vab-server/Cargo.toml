@@ -1,0 +1,39 @@
+[package]
+name = "vab-server"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "VAB single-process app: API + embedded UI on 127.0.0.1, one data folder, backup on exit"
+
+[[bin]]
+name = "vab"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+vab-api.workspace = true
+vab-app.workspace = true
+vab-store-sqlite.workspace = true
+anyhow.workspace = true
+axum.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+time.workspace = true
+serde_json.workspace = true
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+hyper = { version = "1", features = ["server", "http1", "http2"] }
+hyper-util = { version = "0.1", features = ["tokio", "server-auto", "server-graceful", "http1", "http2"] }
+tower = { version = "0.5", features = ["util"] }
+base64 = "0.22"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", default-features = false, features = ["std", "fs", "process"] }
+
+[build-dependencies]
+embed-resource = "3.0.12"

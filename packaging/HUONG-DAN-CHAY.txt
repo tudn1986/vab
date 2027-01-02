@@ -1,0 +1,136 @@
+VAB @VERSION@ (bản thử nghiệm alpha) - HƯỚNG DẪN CHẠY
+====================================================
+
+1. Cài đặt: KHÔNG cần cài. Giải nén cả thư mục VAB ra ổ đĩa hoặc USB, rồi bấm đúp VAB.exe.
+   Chương trình không ghi registry, không cần quyền quản trị.
+
+2. Lần chạy đầu: trình duyệt mặc định tự mở giao diện http://127.0.0.1:2945/ .
+   Cổng mặc định là 2945; khi chỉ dùng trên một máy, nếu cổng 2945 đang bận thì chương trình cảnh báo và tự chuyển sang cổng 8686.
+   Cổng đang sử dụng được ghi ngay trên màn hình đăng nhập. Giao diện mặc định là VAB Modern.
+   Chọn "Tạo dữ liệu kế toán mới" và làm 3 bước: công ty, chế độ kế toán và tham số sổ,
+   tài khoản quản trị (mật khẩu từ 8 ký tự).
+
+   Giao diện là VAB Web - VAB Modern (mặc định và duy nhất; VAB Classic đã ẩn).
+   Nhấn F1 trong giao diện để xem phím tắt. Nên dùng Microsoft Edge hoặc Google Chrome bản mới.
+
+3. Cảnh báo của Windows (SmartScreen): tệp chưa được ký mã nên Windows có thể hiện
+   "Windows protected your PC". Bấm "More info" (Thông tin thêm) rồi "Run anyway" (Vẫn chạy).
+   Đối chiếu SHA256SUMS.txt nếu cần chắc chắn tệp nguyên vẹn:
+       certutil -hashfile VAB.exe SHA256
+
+4. Dừng chương trình: bấm "Thoát VAB" ở menu người dùng (góc trên phải, chỉ có trên chính máy chạy VAB),
+   hoặc đóng cửa sổ đen (console), hoặc Ctrl+C, hoặc chạy "Dung-VAB.cmd" (VAB.exe --stop). Chương trình tự sao lưu mọi dữ liệu đang mở vào thư mục backups
+   (giữ 10 bản mới nhất và mỗi ngày một bản trong 30 ngày).
+   Đóng riêng tab trình duyệt KHÔNG dừng chương trình.
+   Trên máy chủ LAN đang có người dùng, "Thoát VAB" hiện danh sách người đang làm việc và cho chọn
+   "Báo trước 5 phút" (mọi máy thấy đồng hồ đếm ngược, hủy được) hoặc "Dừng ngay".
+   Đóng cửa sổ đen, Ctrl+C và Dung-VAB.cmd dừng ngay, không báo trước.
+
+5. Thư mục:
+       data\      các tệp dữ liệu .vab (mỗi công ty một tệp) và registry.json
+       backups\   bản sao lưu tự động
+       logs\      nhật ký vận hành (14 ngày), không chứa mật khẩu hay token
+   Chép cả thư mục sang máy khác vẫn mở được.
+
+5b. Máy chủ trong mạng LAN (mô hình server-client):
+   - Trên máy chủ: màn hình đăng nhập > "Chia sẻ trong mạng LAN" > bật, giữ cổng 2945 (đổi được), giữ
+     "Mã hóa kết nối (HTTPS)", Cất, rồi Thoát VAB và mở lại. Hoặc chạy: VAB.exe --lan
+   - Máy khác: mở VAB > "Kết nối máy chủ VAB khác" > nhập địa chỉ hiện trên máy chủ, ví dụ
+     192.168.1.10 hoặc tên máy chủ (gõ thiếu https:// và cổng thì VAB tự thử). Máy khác chỉ chọn dữ liệu và đăng nhập; không tạo dữ liệu mới,
+     không mở bản sao lưu, không tắt được máy chủ.
+   - Máy chủ không tự đổi cổng: cổng đang bị chương trình khác chiếm thì VAB chỉ chạy trên máy chủ, báo
+     tên chương trình chiếm cổng ở màn hình đăng nhập. Tắt chương trình đó hoặc đổi cổng, rồi mở lại VAB.
+   - HTTPS: VAB tự tạo chứng chỉ trong thư mục tls. Mỗi máy khác cài chứng chỉ gốc một lần để trình
+     duyệt không cảnh báo: mở http://<IP máy chủ>:2945/vab-ca.crt , so "dấu vân tay" với số hiện trên
+     máy chủ, bấm đúp tệp > Install Certificate > Local Machine > "Trusted Root Certification Authorities".
+     Có chứng chỉ của công ty thì đặt tls\custom.crt và tls\custom.key (PEM).
+   - Giữ kín thư mục tls: ai có tệp tls\vab-ca.key thì giả được máy chủ này. Không gửi, không chép kèm thư mục này
+     khi giao bản sao lưu. Nghi lộ, hoặc VAB nhắc "Nên thay chứng chỉ gốc": Thoát VAB, xóa tls\vab-ca.crt và
+     tls\vab-ca.key, mở lại VAB, rồi gỡ chứng chỉ "VAB ..." cũ và cài chứng chỉ mới trên từng máy khác.
+   - HTTPS không bật được thì VAB chỉ chạy trên máy chủ và báo lý do ở màn hình đăng nhập; không tự chuyển sang HTTP.
+   - Tường lửa Windows của máy chủ cần cho phép cổng 2945 (Windows hỏi ở lần chạy đầu: chọn Private).
+
+5c. Chạy ngầm (không cửa sổ, không mở trình duyệt):
+       Chay-ngam-VAB.cmd          (VAB.exe --background) chạy ngầm ngay
+       Dung-VAB.cmd               (VAB.exe --stop) sao lưu rồi dừng VAB đang chạy ngầm
+       VAB.exe --autostart on     chạy ngầm mỗi khi đăng nhập Windows (off để bỏ); bật được ở màn hình
+                                  "Chia sẻ trong mạng LAN"
+   Chạy ngầm trên máy chủ thì người dùng trên máy chủ vẫn mở trình duyệt vào http://127.0.0.1:2945/ .
+
+5d. Biểu tượng: 6 mẫu trong thư mục icons. Chọn ở màn hình "Chia sẻ trong mạng LAN" (trên máy chủ)
+   hoặc chạy Doi-bieu-tuong-VAB.cmd: VAB đặt lối tắt VAB trên màn hình nền với biểu tượng đã chọn,
+   thẻ trình duyệt cũng đổi theo.
+
+6. Dòng lệnh (vab-cli.exe):
+       vab-cli verify --data data\<mã>.vab                  kiểm tra toàn vẹn sổ sách
+       vab-cli backup --data data\<mã>.vab                  sao lưu ngay
+       vab-cli restore --data data\<mã>.vab --from <tệp>    khôi phục (luôn giữ bản hiện tại)
+       vab-cli user reset-password --data data\<mã>.vab --user admin   quên mật khẩu quản trị
+   Hãy tắt VAB.exe trước khi dùng restore và reset-password.
+
+7. Mới ở a2:
+   - Nhập Excel (tab Danh mục): tỷ giá, đối tượng; (API) số dư đầu. Có tệp mẫu để tải. Lỗi nào cũng được
+     liệt kê theo số dòng và chưa có gì được ghi cho đến khi tệp sạch.
+   - Hóa đơn và thuế GTGT trên chứng từ (mục "Hóa đơn và thuế GTGT"): đánh dấu dòng "Hàng"/"Thuế",
+     bấm "Tính dòng thuế". Nhập trùng hóa đơn đầu vào sẽ có cảnh báo.
+   - Bảng kê hóa đơn đầu vào/đầu ra và Sổ theo dõi thuế GTGT S61-DN (bản nháp) trong "Sổ và báo cáo", có xuất Excel.
+   - Mở tệp dữ liệu của a1 bằng a2: tự sao lưu (backups\*-before-migrate-v1.vab) rồi nâng cấp.
+
+8. Mới ở 0.2.1-alpha.1 (ổn định nền tảng; chưa thêm nghiệp vụ kế toán mới):
+   - Cấu trúc cơ sở dữ liệu không đổi so với a2 (không có migration mới): mở tệp dữ liệu của a2 như cũ.
+   - Số phiên bản hiện trong VAB.exe và vab-cli.exe (chuột phải tệp > Properties > Details) và trùng
+     với dòng đầu của tệp này, VERSION.txt và tên tệp zip.
+   - Tạo dữ liệu mới với phương pháp hoặc kỳ khai thuế GTGT sai giá trị: báo lỗi rõ ràng
+     (invalid_input) thay vì lỗi hệ thống.
+   - Mã số thuế của cá nhân gồm 12 số (số định danh) được chấp nhận; nguồn là thứ cấp, đang chờ
+     chuyên gia thuế xác nhận.
+   - Căn cứ pháp lý hóa đơn điện tử đã đổi (NĐ 254/2026); VAB chưa đọc hoặc ghi XML hóa đơn.
+
+9. Mới ở 0.3.0-alpha.1 (cấu trúc dữ liệu đổi từ 3 sang 4; mở tệp cũ sẽ tự sao lưu rồi nâng cấp):
+   - Tab Mua bán, Kho, Công nợ: chứng từ bán, mua có thuế GTGT theo thuế suất, nhập xuất tồn và giá vốn,
+     tuổi nợ, bù trừ công nợ.
+   - Tab Tài sản: thẻ TSCĐ, công cụ dụng cụ, chi phí trả trước; chạy khấu hao và phân bổ từng tháng; thanh lý.
+   - Tab Thuế: tổng hợp thuế GTGT theo thuế suất; bù trừ thuế đầu ra với thuế đầu vào cuối kỳ.
+   - Tab Lương: hồ sơ nhân viên, bảng lương tháng, bảo hiểm, kinh phí công đoàn, thuế TNCN, trả lương.
+     Chỉ người dùng có vai kế toán trưởng hoặc kế toán tổng hợp dùng được tab này.
+   - Chứng từ do các tab trên sinh ra chỉ hủy được từ chính tab đó (bằng bút toán đảo).
+
+10. Mới ở 0.3.0-alpha.2 (cấu trúc dữ liệu đổi từ 4 sang 29; mở tệp cũ sẽ tự sao lưu
+   backups\*-before-migrate-v4.vab rồi nâng cấp; tệp đã nâng KHÔNG mở được bằng bản cũ):
+   - 56 lô bổ sung: chuyển kho, kiểm kê kho, giá đích danh; chấm công, tăng ca, tạm ứng và khấu trừ vào
+     lương, mã số BHXH, biến động lao động, nghỉ dài ngày; quyết toán TNCN; thuế TNDN tạm tính và
+     quyết toán; giá thành giản đơn và hệ số; nâng cấp, thanh lý, điều chuyển TSCĐ; chứng từ định kỳ;
+     đối chiếu ngân hàng; nhập Excel danh mục, số dư, chứng từ, nhân viên; đọc XML hóa đơn đầu vào;
+     B01, B02, B03 (trực tiếp và gián tiếp) đủ chỉ tiêu theo TT 99; báo cáo giữa niên độ dạng đầy đủ
+     và tóm lược; thuyết minh B 09-DN và B 09a-DN có phần chữ, bản in, khối chữ ký và số trang;
+     tờ khai 01/GTGT, 03/TNDN, 05/KK-TNCN, 05/QTT-TNCN (bản nháp, chưa xuất XML nộp thuế);
+     kiểm tra trước khóa sổ.
+   - Người ký báo cáo: tab Hệ thống > "Người ký báo cáo" (chỉ quản trị sửa được).
+   - Khi in thuyết minh bằng Edge hoặc Chrome, tắt "Đầu trang và chân trang" trong hộp thoại in để
+     số trang của VAB không bị chồng với đầu trang, chân trang của trình duyệt.
+
+11. Mới ở 0.3.0-alpha.3 (cấu trúc dữ liệu đổi từ 29 sang 37; mở tệp cũ sẽ tự sao lưu
+   backups\*-before-migrate-v29.vab rồi nâng cấp; tệp đã nâng KHÔNG mở được bằng bản cũ):
+   - Chính sách kế toán (Hệ thống): cho phép ghi sổ kèm cảnh báo hoặc chặn khi số dư đầu kỳ không cân,
+     thiếu đối tượng, sai bên, thiếu chiều bắt buộc; sửa thông số tài khoản (tính chất số dư, đối tượng,
+     ngoại tệ, chiều bắt buộc) ở Danh mục > Tài khoản.
+   - Chiều phân tích (phòng ban, khoản mục, công trình, hợp đồng), tài khoản ngân hàng và sổ tiền gửi
+     S08-DN, kiểm kê quỹ tiền mặt và sổ quỹ S07-DN.
+   - Báo giá, đơn bán, đơn mua và theo dõi thực hiện; bàn làm việc có chỉ số.
+   - TSCĐ: số dư giảm dần, theo sản lượng, đánh giá lại, kiểm kê TSCĐ/CCDC.
+   - Kho: lắp ráp, tháo dỡ; giá thành theo công trình/vụ việc và hợp đồng.
+   - Hướng dẫn sử dụng: https://github.com/tudn1986/vab/tree/main/huong-dan-su-dung
+
+12. Lưu ý: gói quy tắc TT99, các tham số lương (biểu thuế, giảm trừ, lương tối thiểu vùng) và quy tắc
+   khấu hao là BẢN MẪU chờ kế toán trưởng và chuyên gia thuế rà soát, ký; mọi mục ghi DRAFT trên màn hình
+   đều đang chờ rà soát.
+
+13. Nâng cấp dữ liệu MỘT CHIỀU (đọc trước khi mở dữ liệu cũ bằng bản này):
+   - Bản này nâng tệp .vab lên cấu trúc mới (tự sao lưu vào backups trước khi nâng).
+     Tệp đã nâng KHÔNG mở được bằng bản cũ. Muốn quay lại phải khôi phục bản sao lưu trước nâng cấp
+     và mất dữ liệu nhập sau đó.
+   - Tệp có bút toán lệch Nợ - Có sẽ không nâng cấp được; VAB giữ nguyên tệp và nêu số bút toán.
+   - Nên tự chép riêng thư mục data sang nơi khác trước khi chạy bản mới.
+
+14. Giấy phép và mã nguồn: GNU AGPL phiên bản 3 hoặc mới hơn (tệp LICENSE). Mã nguồn đúng bản này:
+   xem tệp MA-NGUON.txt. Bản quyền thư viện bên thứ ba: tệp THIRD-PARTY-NOTICES.txt.

@@ -1,0 +1,8 @@
+{
+    "release": "0.3.0-alpha.1",
+    "packaged_as": "VAB 0.3.0-alpha.1 (built on Linux from commit 7958f07, debug)",
+    "schema_version": 4,
+    "entries": 3,
+    "total_debit": 2700000,
+    "note": "Synthetic data made by the packaged build of this release in a temporary folder; no real data."
+}

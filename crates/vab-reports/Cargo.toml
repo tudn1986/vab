@@ -1,0 +1,26 @@
+[package]
+name = "vab-reports"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "Books and statements: trial balance, journals, ledgers, B01/B02 by formula engine"
+
+[lints]
+workspace = true
+
+[dependencies]
+vab-domain.workspace = true
+vab-app.workspace = true
+vab-catalog.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+utoipa.workspace = true
+rust_xlsxwriter = "0.104.0"
+calamine.workspace = true
+quick-xml = { version = "0.42.0", default-features = false }
+
+[dev-dependencies]
+proptest.workspace = true

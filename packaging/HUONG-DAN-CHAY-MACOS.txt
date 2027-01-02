@@ -1,0 +1,17 @@
+VAB @VERSION@ (bản thử nghiệm alpha) - HƯỚNG DẪN CHẠY TRÊN macOS
+===============================================================
+
+1. Không cần cài. Giải nén cả thư mục VAB vào nơi bạn có quyền ghi (ví dụ Documents).
+
+2. Chương trình chưa được ký và notarize nên macOS sẽ chặn lần đầu. Mở Terminal, chạy:
+       xattr -dr com.apple.quarantine <đường dẫn thư mục VAB>
+   Chỉ làm việc này với gói bạn biết rõ nguồn gốc (đối chiếu tệp .sha256 của gói zip).
+
+3. Bấm đúp VAB.command. Trình duyệt tự mở http://127.0.0.1:<cổng>/ . Giao diện trước ở /next/ .
+
+4. Dừng chương trình: bấm "Thoát chương trình" trong tab Hệ thống (ở /next/), hoặc đóng cửa sổ
+   Terminal, hoặc Ctrl+C. Chương trình tự sao lưu vào thư mục backups trước khi dừng.
+   Đóng riêng tab trình duyệt KHÔNG dừng chương trình.
+
+5. Dữ liệu ở data/, sao lưu ở backups/, nhật ký ở logs/, cùng thư mục với chương trình.
+   Khi thay bản mới, giữ lại ba thư mục này.

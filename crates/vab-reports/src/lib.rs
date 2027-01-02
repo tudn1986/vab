@@ -1,0 +1,30 @@
+#![forbid(unsafe_code)]
+
+pub mod books;
+pub mod cashbook;
+pub mod dashboard;
+pub mod deposit;
+pub mod dimension;
+pub mod dnsn_books;
+pub mod drill;
+pub mod einvoice;
+pub mod export;
+pub mod formula;
+pub mod gtgt01;
+pub mod import;
+pub mod kk05;
+pub mod ledger_sets;
+pub mod management;
+pub mod notes;
+pub mod notes_interim;
+pub mod notes_securities;
+pub mod notes_text;
+pub mod preclose;
+pub mod qtt05;
+pub mod restate;
+pub mod review;
+pub mod statements;
+pub mod tax_xml;
+pub mod tndn03;
+pub mod trade_summary;
+pub mod vat;

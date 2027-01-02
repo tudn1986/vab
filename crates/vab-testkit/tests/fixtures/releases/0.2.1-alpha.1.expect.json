@@ -1,0 +1,8 @@
+{
+    "release":  "0.2.1-alpha.1",
+    "packaged_as":  "VAB 0.2.1-alpha.1",
+    "schema_version":  2,
+    "entries":  3,
+    "total_debit":  2700000,
+    "note":  "Synthetic data made by the packaged build of this release in a temporary folder; no real data."
+}

@@ -1,0 +1,20 @@
+# Reverse proxy TLS cho VAB (docker compose -f docker-compose.yml -f deploy/docker/docker-compose.tls.yml up -d).
+# VAB_DOMAIN: tên máy chủ người dùng gõ trên trình duyệt (vd vab.congty.local hoặc vab.congty.vn).
+#  - Tên công khai trỏ về máy chủ, cổng 80/443 mở ra Internet: Caddy tự xin chứng chỉ Let's Encrypt.
+#  - Tên nội bộ (mạng LAN): đặt VAB_TLS=internal để Caddy tự lập CA riêng; máy người dùng phải tin CA đó
+#    (tệp gốc: volume caddy-data, đường dẫn pki/authorities/local/root.crt) hoặc bấm bỏ qua cảnh báo trình duyệt.
+{$VAB_DOMAIN:localhost} {
+	tls {$VAB_TLS:internal}
+	encode zstd gzip
+	# Giới hạn thân yêu cầu 64 MB (nhập Excel, đính kèm); VAB tự giới hạn thêm theo từng điểm cuối.
+	request_body {
+		max_size 64MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "same-origin"
+		-Server
+	}
+	reverse_proxy vab:8080
+}
